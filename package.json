@@ -16,5 +16,8 @@
     "html-validate": "^11.21.1",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "postcss-selector-parser": "^6.1.5"
   }
 }
