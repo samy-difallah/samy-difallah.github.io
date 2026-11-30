@@ -117,12 +117,30 @@
         "name": "Cybersécurité",
         "groups": [
           {
-            "name": "Sécurité défensive",
+            "name": "Sécurité produit & défensive",
             "skills": [
-              { "name": "Gestion des vulnérabilités", "detail": "OWASP Dependency-Track, Trivy, priorisation EPSS & KEV" },
+              { "name": "Détection de vulnérabilités", "detail": "Dependency-Track, Trivy, Grype" },
+              { "name": "Priorisation des vulnérabilités", "detail": "CVSS, EPSS, KEV" },
               { "name": "Analyse de SBOM", "detail": "CycloneDX, Syft" },
-              { "name": "Durcissement Linux", "detail": "Lynis, LinPEAS" },
-              { "name": "Sécurité applicative", "detail": "SAST, SCA, DAST" }
+              { "name": "Bulletins de sécurité", "detail": "CSAF 2.0, VEX" }
+            ]
+          },
+          {
+            "name": "Conformité & référentiels",
+            "skills": [
+              { "name": "Conformité réglementaire", "detail": "Cyber Resilience Act, NIS 2" },
+              { "name": "Durcissement Linux", "detail": "CIS Benchmarks, ANSSI-BP-028, Lynis" },
+              { "name": "Développement sécurisé", "detail": "OWASP Top 10" },
+              { "name": "Politiques de sécurité", "detail": "Définition & mise en œuvre" }
+            ]
+          },
+          {
+            "name": "Sécurité applicative",
+            "skills": [
+              { "name": "Tests de sécurité statiques", "detail": "SonarQube, bandit" },
+              { "name": "Analyse de composition logicielle", "detail": "OWASP Dependency-Check" },
+              { "name": "Sécurité en CI/CD", "detail": "SAST et SCA dans les pipelines" },
+              { "name": "Mise à jour des dépendances", "detail": "Dependabot" }
             ]
           },
           {
@@ -130,17 +148,8 @@
             "skills": [
               { "name": "Tests d'intrusion", "detail": "Web, Linux" },
               { "name": "Reconnaissance & énumération", "detail": "Nmap, Gobuster, ffuf" },
-              { "name": "Évaluation de vulnérabilités", "detail": "Analyse d'exploitabilité, Exploit-DB" },
-              { "name": "Analyse réseau", "detail": "Wireshark, failles protocolaires" }
-            ]
-          },
-          {
-            "name": "Gouvernance & conformité",
-            "skills": [
-              { "name": "Conformité réglementaire", "detail": "Cyber Resilience Act, NIS 2" },
-              { "name": "Politiques de sécurité", "detail": "Définition & mise en œuvre" },
-              { "name": "Référentiels de sécurité", "detail": "OWASP Top 10, CIS Benchmarks, ANSSI-BP-028" },
-              { "name": "Sécurité des produits", "detail": "CSAF 2.0, VEX" }
+              { "name": "Outils de pentest", "detail": "Burp Suite, Wireshark, Hydra, Hashcat, LinPEAS" },
+              { "name": "Évaluation de vulnérabilités", "detail": "Analyse d'exploitabilité, Exploit-DB, Metasploit" }
             ]
           }
         ]
@@ -152,8 +161,8 @@
             "name": "Développement",
             "skills": [
               { "name": "Scripting", "detail": "Python, Bash" },
-              { "name": "Conception d'architecture", "detail": "Microservices événementiels" },
-              { "name": "Intégration d'API REST", "detail": "FastAPI, Flask" },
+              { "name": "Conception d'architecture", "detail": "Microservices événementiels, Kafka" },
+              { "name": "API REST", "detail": "FastAPI" },
               { "name": "Tests & qualité du code", "detail": "pytest, ruff, mypy" }
             ]
           },
@@ -162,7 +171,7 @@
             "skills": [
               { "name": "Conteneurs & orchestration", "detail": "Docker, Kubernetes, Helm" },
               { "name": "Automatisation & configuration", "detail": "Ansible" },
-              { "name": "Gestion de versions & collaboration", "detail": "GitHub, GitLab" },
+              { "name": "Systèmes & gestion de versions", "detail": "Administration Linux, Git" },
               { "name": "CI/CD", "detail": "GitHub Actions, GitLab CI" }
             ]
           }
@@ -288,12 +297,30 @@
         "name": "Cybersecurity",
         "groups": [
           {
-            "name": "Defensive Security",
+            "name": "Product & Defensive Security",
             "skills": [
-              { "name": "Vulnerability management", "detail": "OWASP Dependency-Track, Trivy, EPSS & KEV prioritization" },
+              { "name": "Vulnerability detection", "detail": "Dependency-Track, Trivy, Grype" },
+              { "name": "Vulnerability prioritization", "detail": "CVSS, EPSS, KEV" },
               { "name": "SBOM analysis", "detail": "CycloneDX, Syft" },
-              { "name": "Linux hardening", "detail": "Lynis, LinPEAS" },
-              { "name": "Application security", "detail": "SAST, SCA, DAST" }
+              { "name": "Security advisories", "detail": "CSAF 2.0, VEX" }
+            ]
+          },
+          {
+            "name": "Compliance & Standards",
+            "skills": [
+              { "name": "Regulatory compliance", "detail": "Cyber Resilience Act, NIS 2" },
+              { "name": "Linux hardening", "detail": "CIS Benchmarks, ANSSI-BP-028, Lynis" },
+              { "name": "Secure development", "detail": "OWASP Top 10" },
+              { "name": "Security policies", "detail": "Definition & implementation" }
+            ]
+          },
+          {
+            "name": "Application Security",
+            "skills": [
+              { "name": "Static application security testing", "detail": "SonarQube, bandit" },
+              { "name": "Software composition analysis", "detail": "OWASP Dependency-Check" },
+              { "name": "Security in CI/CD", "detail": "SAST and SCA in pipelines" },
+              { "name": "Dependency updates", "detail": "Dependabot" }
             ]
           },
           {
@@ -301,17 +328,8 @@
             "skills": [
               { "name": "Penetration testing", "detail": "Web, Linux" },
               { "name": "Reconnaissance & enumeration", "detail": "Nmap, Gobuster, ffuf" },
-              { "name": "Vulnerability assessment", "detail": "Exploitability analysis, Exploit-DB" },
-              { "name": "Network analysis", "detail": "Wireshark, protocol weaknesses" }
-            ]
-          },
-          {
-            "name": "Governance & Compliance",
-            "skills": [
-              { "name": "Regulatory compliance", "detail": "Cyber Resilience Act, NIS 2" },
-              { "name": "Security policies", "detail": "Definition & implementation" },
-              { "name": "Security standards", "detail": "OWASP Top 10, CIS Benchmarks, ANSSI-BP-028" },
-              { "name": "Product security", "detail": "CSAF 2.0, VEX" }
+              { "name": "Pentest tools", "detail": "Burp Suite, Wireshark, Hydra, Hashcat, LinPEAS" },
+              { "name": "Vulnerability assessment", "detail": "Exploitability analysis, Exploit-DB, Metasploit" }
             ]
           }
         ]
@@ -323,8 +341,8 @@
             "name": "Development",
             "skills": [
               { "name": "Scripting", "detail": "Python, Bash" },
-              { "name": "Architecture design", "detail": "Event-driven microservices" },
-              { "name": "REST API integration", "detail": "FastAPI, Flask" },
+              { "name": "Architecture design", "detail": "Event-driven microservices, Kafka" },
+              { "name": "REST APIs", "detail": "FastAPI" },
               { "name": "Testing & code quality", "detail": "pytest, ruff, mypy" }
             ]
           },
@@ -333,7 +351,7 @@
             "skills": [
               { "name": "Containers & orchestration", "detail": "Docker, Kubernetes, Helm" },
               { "name": "Automation & configuration", "detail": "Ansible" },
-              { "name": "Version control & collaboration", "detail": "GitHub, GitLab" },
+              { "name": "Systems & version control", "detail": "Linux administration, Git" },
               { "name": "CI/CD", "detail": "GitHub Actions, GitLab CI" }
             ]
           }
