@@ -39,16 +39,12 @@
         "title": "Ingénieur PSIRT",
         "location": "Échirolles, France",
         "summary": [
-          "Mission de conseil au sein du PSIRT de Bull. La plateforme actuelle de gestion des vulnérabilités des produits est un système monolithique complexe, difficile à maintenir et qui ne prend pas en charge des standards comme CSAF pour les bulletins de sécurité ou CycloneDX pour les SBOM.",
-          "Ma mission consiste à la refondre en une plateforme modulaire et automatisée couvrant plus de 70 produits, conformément au règlement européen Cyber Resilience Act (CRA)."
+          "Au sein du PSIRT de Bull, ma mission consiste à refondre la plateforme monolithique de gestion des vulnérabilités des produits (plus de 70 produits) en une plateforme modulaire, pour la conformité au Cyber Resilience Act (CRA)."
         ],
         "highlights": [
-          "Conception d'une architecture événementielle de 15 à 20 microservices Python conteneurisés avec Docker, aux responsabilités clairement séparées.",
-          "Intégration d'OWASP Dependency-Track, via son API REST, comme moteur d'analyse des vulnérabilités à partir des SBOM.",
-          "Couverture de produits matériels, firmware et surtout logiciels, à partir des bases de vulnérabilités NVD, RHSA et GHSA, des scanners Trivy et Grype et de SBOM CycloneDX générés avec Syft.",
-          "Automatisation de la priorisation des vulnérabilités en croisant les scores EPSS et le catalogue KEV.",
-          "Génération automatisée des bulletins de sécurité destinés aux clients, au format CSAF 2.0.",
-          "Rédaction de charts Helm conformes aux standards de la Software Factory de Bull et déploiement sur un cluster Kubernetes."
+          "Réalisation d'un PoC fonctionnel qui automatise la chaîne, de la détection des vulnérabilités dans les SBOM CycloneDX jusqu'au bulletin de sécurité client.",
+          "Conception d'une architecture événementielle de 15 à 20 microservices Python conteneurisés communiquant via Kafka, avec OWASP Dependency-Track comme moteur de détection.",
+          "Automatisation de la priorisation (CVSS, EPSS, KEV) et de la génération des bulletins au format CSAF 2.0, en remplacement d'une rédaction manuelle."
         ]
       },
       {
@@ -61,13 +57,11 @@
         "title": "Ingénieur logiciel & cybersécurité",
         "location": "Meylan, France",
         "summary": [
-          "Mission de conseil chez Framatome : j'ai rejoint une équipe de contrôle-commande nucléaire pour garantir la qualité et la sécurité d'une application Python servant à concevoir des armoires électriques."
+          "Au sein d'une équipe de contrôle-commande nucléaire, j'ai pris en charge les tests et la sécurité d'une application Python servant à concevoir des armoires électriques."
         ],
         "highlights": [
-          "Rédaction des spécifications de tests unitaires, d'intégration, de sécurité et de validation à partir de la spécification des exigences logicielles (SRS).",
-          "Développement de plus de 100 tests unitaires et d'intégration avec pytest, dans le respect des règles de développement de Framatome, portant la couverture du SRS et du code d'environ 10 % à 100 %.",
-          "Écriture de tests de sécurité et d'intégrité de la base de données avec SQLAlchemy.",
-          "Mise en place de l'analyse statique du code avec ruff, mypy et bandit."
+          "Couverture du SRS et du code portée d'environ 10 % à 100 %, avec plus de 100 tests pytest écrits à partir des spécifications de tests que j'ai rédigées.",
+          "Ajout de tests d'intégrité de la base de données avec SQLAlchemy et d'une analyse statique du code (SAST) avec ruff, mypy et bandit."
         ]
       },
       {
@@ -82,27 +76,10 @@
         "summary": [
           "J'ai effectué mon alternance au sein du service d'informatique industrielle du Centre d'Ingénierie Hydraulique d'EDF, qui exploite 3 datacenters, 4 500 serveurs et 90 applications dont dépendent des infrastructures critiques."
         ],
-        "missions": [
-          {
-            "name": "Outil d'audit de sécurité des serveurs Linux",
-            "context": "Avant leur mise en service dans l'infrastructure d'EDF, les images Linux devaient passer un audit de durcissement. Réalisés à la main, machine par machine, ces audits étaient chronophages. J'ai conçu un outil qui les automatise sur plusieurs machines en parallèle.",
-            "highlights": [
-              "Transposition des exigences de durcissement des CIS Benchmarks en contrôles automatisés, conformes aux politiques de sécurité d'EDF.",
-              "Développement de rôles Ansible, un par périmètre de contrôle, chargés d'exécuter sur les serveurs audités Lynis, un outil d'audit open source de référence, complété par des tests spécifiques écrits en Bash.",
-              "Écriture de plugins Ansible en Python pour l'inventaire dynamique, la gestion sécurisée des secrets et l'échange de clés SSH, ainsi que d'une interface en ligne de commande pour lancer l'outil.",
-              "Mise en place de pipelines GitLab CI avec tests unitaires et d'intégration, puis livraison de l'outil sur plus de 100 serveurs, en remplacement des audits manuels."
-            ]
-          },
-          {
-            "name": "Pratiques AppSec à l'échelle du service",
-            "context": "Lorsque je suis arrivé, le service ne disposait d'aucune pratique commune de sécurité applicative et devait se préparer à l'entrée en vigueur de la directive NIS 2.",
-            "highlights": [
-              "Évaluation des pratiques de sécurité de 15 équipes de développement web, de 5 à 15 développeurs chacune.",
-              "Pilotage de l'adoption des bonnes pratiques de développement sécurisé, fondées sur l'OWASP Top 10, auprès de 5 de ces équipes.",
-              "État de l'art des outils SAST, SCA et DAST, et preuves de concept avec SonarQube, OWASP Dependency-Check et OWASP ZAP.",
-              "Déploiement d'instances SonarQube et OWASP Dependency-Check pour l'ensemble du service, intégrées aux pipelines GitLab CI de ces équipes."
-            ]
-          }
+        "highlights": [
+          "Conception d'un outil d'audit de durcissement Linux (Ansible, Lynis, Python, GitLab CI) qui transpose les CIS Benchmarks en contrôles automatisés, livré sur plus de 100 serveurs en remplacement des audits manuels.",
+          "Évaluation des pratiques de sécurité applicative de 15 équipes de développement en vue de NIS 2, et pilotage de l'adoption de l'OWASP Top 10 dans 5 d'entre elles.",
+          "Déploiement de SonarQube et d'OWASP Dependency-Check pour l'ensemble du service, intégrés aux pipelines GitLab CI des équipes."
         ]
       }
     ],
@@ -233,16 +210,12 @@
         "title": "PSIRT Engineer",
         "location": "Échirolles, France",
         "summary": [
-          "Consulting mission within Bull's PSIRT. The existing product vulnerability management platform is a complex monolith that is hard to maintain and doesn't support standards such as CSAF for security advisories or CycloneDX for SBOMs.",
-          "My mission is to redesign it into a modular, automated platform covering 70+ products, in line with the EU Cyber Resilience Act (CRA)."
+          "Within Bull's PSIRT, my mission is to redesign the monolithic product vulnerability management platform (70+ products) into a modular one, for EU Cyber Resilience Act (CRA) compliance."
         ],
         "highlights": [
-          "Designed an event-driven architecture of ~15-20 Python microservices containerized with Docker, with a clear separation of responsibilities.",
-          "Integrated OWASP Dependency-Track through its REST API as the engine for SBOM-based vulnerability analysis.",
-          "Covered hardware, firmware and mainly software products, drawing on NVD, RHSA and GHSA vulnerability data, the Trivy and Grype scanners, and CycloneDX SBOMs generated with Syft.",
-          "Automated vulnerability prioritization by combining EPSS scores with the KEV catalog.",
-          "Automated generation of customer security advisories in the CSAF 2.0 format.",
-          "Wrote Helm charts following Bull's Software Factory standards and deployed the services to a Kubernetes cluster."
+          "Built a working proof of concept that automates the chain from vulnerability detection in CycloneDX SBOMs to the customer security advisory.",
+          "Designed an event-driven architecture of 15-20 containerized Python microservices communicating over Kafka, with OWASP Dependency-Track as the detection engine.",
+          "Automated prioritization (CVSS, EPSS, KEV) and the generation of CSAF 2.0 advisories, replacing a manual drafting process."
         ]
       },
       {
@@ -255,13 +228,11 @@
         "title": "Software & Cybersecurity Engineer",
         "location": "Meylan, France",
         "summary": [
-          "Consulting mission at Framatome: I joined a nuclear instrumentation & control team to bring quality and security assurance to a Python application used to design electrical cabinets."
+          "In a nuclear instrumentation & control team, I handled the testing and security of a Python application used to design electrical cabinets."
         ],
         "highlights": [
-          "Wrote unit, integration, security and validation test specifications based on the Software Requirements Specification (SRS).",
-          "Implemented 100+ unit and integration tests with pytest in compliance with Framatome's development policies, raising SRS and code coverage from ~10% to 100%.",
-          "Built database security and integrity tests with SQLAlchemy.",
-          "Set up static code analysis with ruff, mypy and bandit."
+          "Raised SRS and code coverage from ~10% to 100% with 100+ pytest tests, written from test specifications I drafted.",
+          "Added database integrity tests with SQLAlchemy and static code analysis (SAST) with ruff, mypy and bandit."
         ]
       },
       {
@@ -276,27 +247,10 @@
         "summary": [
           "I did my apprenticeship in the industrial IT department of EDF's Hydraulic Engineering Center, which runs 3 datacenters, 4,500 servers and 90 applications supporting critical infrastructure."
         ],
-        "missions": [
-          {
-            "name": "Security audit tool for Linux servers",
-            "context": "Every Linux image had to pass a hardening audit before going into EDF's infrastructure. These audits were run by hand, one machine at a time, which took a lot of time. I designed a tool that automates them across many machines in parallel.",
-            "highlights": [
-              "Turned CIS Benchmarks hardening requirements into automated checks following EDF's security policies.",
-              "Built Ansible roles per control scope that run Lynis, a widely used open-source industry tool, on the audited hosts, extended with custom Bash tests.",
-              "Developed Python Ansible plugins for dynamic inventory, secure secrets handling and SSH key exchange, plus a CLI to run the tool.",
-              "Set up GitLab CI pipelines with unit and integration tests, and delivered the tool for 100+ servers in place of manual audits."
-            ]
-          },
-          {
-            "name": "AppSec practices across the department",
-            "context": "When I joined, the department had no shared application security practices and needed to prepare for the upcoming NIS 2 directive.",
-            "highlights": [
-              "Assessed the security practices of 15 web development teams of 5-15 developers each.",
-              "Led the adoption of secure development best practices based on the OWASP Top 10 within 5 of these teams.",
-              "Benchmarked SAST, SCA and DAST tools, with proofs of concept for SonarQube, OWASP Dependency-Check and OWASP ZAP.",
-              "Deployed department-wide SonarQube and OWASP Dependency-Check instances and integrated them into those teams' GitLab CI pipelines."
-            ]
-          }
+        "highlights": [
+          "Designed a Linux hardening audit tool (Ansible, Lynis, Python, GitLab CI) that turns CIS Benchmarks into automated checks, delivered for 100+ servers in place of manual audits.",
+          "Assessed the application security practices of 15 development teams ahead of NIS 2, and led OWASP Top 10 adoption in 5 of them.",
+          "Deployed department-wide SonarQube and OWASP Dependency-Check instances, integrated into the teams' GitLab CI pipelines."
         ]
       }
     ],
