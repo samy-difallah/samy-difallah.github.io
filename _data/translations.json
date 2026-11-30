@@ -21,7 +21,6 @@
     "nav_experience": "Expérience",
     "nav_projects": "Projets",
     "nav_skills": "Compétences",
-    "nav_education": "Formation",
     "footer": "Développé avec Claude Code",
     "footer_links": "Liens",
     "footer_social": "Réseaux",
@@ -92,23 +91,6 @@
         "github": "https://github.com/samy-difallah/maat-vuln",
         "pypi": "https://pypi.org/project/maat-vuln/",
         "docs": "https://maat-vuln.readthedocs.io/"
-      }
-    ],
-    "education_title": "Formation",
-    "education": [
-      {
-        "school": "Grenoble INP - Ensimag",
-        "logo": "/assets/logos/grenoble-inp-ensimag.png",
-        "degree": "Master Réseaux, Systèmes, Cybersécurité",
-        "period": "Septembre 2022 - Juin 2024",
-        "location": "Grenoble, France"
-      },
-      {
-        "school": "Université Grenoble Alpes",
-        "logo": "/assets/logos/uga.png",
-        "degree": "Licence Mathématiques et Informatique",
-        "period": "Septembre 2019 - Juin 2022",
-        "location": "Grenoble, France"
       }
     ],
     "skills_title": "Compétences",
@@ -201,7 +183,6 @@
     "nav_experience": "Experience",
     "nav_projects": "Projects",
     "nav_skills": "Skills",
-    "nav_education": "Education",
     "footer": "Developed with Claude Code",
     "footer_links": "Links",
     "footer_social": "Social",
@@ -272,23 +253,6 @@
         "github": "https://github.com/samy-difallah/maat-vuln",
         "pypi": "https://pypi.org/project/maat-vuln/",
         "docs": "https://maat-vuln.readthedocs.io/"
-      }
-    ],
-    "education_title": "Education",
-    "education": [
-      {
-        "school": "Grenoble INP - Ensimag",
-        "logo": "/assets/logos/grenoble-inp-ensimag.png",
-        "degree": "Master's Degree in Networks, Systems and Cybersecurity",
-        "period": "September 2022 - June 2024",
-        "location": "Grenoble, France"
-      },
-      {
-        "school": "Université Grenoble Alpes",
-        "logo": "/assets/logos/uga.png",
-        "degree": "Bachelor's Degree in Mathematics and Computer Science",
-        "period": "September 2019 - June 2022",
-        "location": "Grenoble, France"
       }
     ],
     "skills_title": "Skills",
