@@ -104,24 +104,6 @@
             ]
           }
         ]
-      },
-      {
-        "company": "HARDIS GROUP",
-        "logo": "/assets/logos/hardis-group.png",
-        "period": "Mai 2022 - Juillet 2022",
-        "start": "2022-05",
-        "end": "2022-07",
-        "contract": "Stage",
-        "title": "Stagiaire développeur Python/Node.js",
-        "location": "Seyssinet-Pariset, France",
-        "summary": [
-          "J'ai rejoint l'équipe R&D chargée du développement de la version web du logiciel de gestion d'entrepôt propriétaire de HARDIS GROUP. Ma mission consistait à automatiser sa traduction complète en 4 langues : français, anglais, espagnol et néerlandais."
-        ],
-        "highlights": [
-          "Développement d'un client Python pour l'API REST de Weblate et d'une interface de gestion des données de traduction.",
-          "Création de modules Node.js qui génèrent dynamiquement les dictionnaires i18n à partir des données Weblate.",
-          "Conteneurisation des outils avec Docker et intégration dans les pipelines GitLab CI."
-        ]
       }
     ],
     "projects_title": "Projets",
@@ -315,24 +297,6 @@
               "Deployed department-wide SonarQube and OWASP Dependency-Check instances and integrated them into those teams' GitLab CI pipelines."
             ]
           }
-        ]
-      },
-      {
-        "company": "HARDIS GROUP",
-        "logo": "/assets/logos/hardis-group.png",
-        "period": "May 2022 - July 2022",
-        "start": "2022-05",
-        "end": "2022-07",
-        "contract": "Internship",
-        "title": "Python/Node.js Developer Intern",
-        "location": "Seyssinet-Pariset, France",
-        "summary": [
-          "I joined the R&D team building the web version of HARDIS GROUP's proprietary warehouse management system (WMS). My mission was to automate its full translation into 4 languages (French, English, Spanish, Dutch)."
-        ],
-        "highlights": [
-          "Developed a Python client for the Weblate REST API and an interface for managing translation data.",
-          "Built Node.js modules that dynamically generate i18n dictionaries from Weblate data.",
-          "Containerized the tooling with Docker and integrated it into GitLab CI pipelines."
         ]
       }
     ],
