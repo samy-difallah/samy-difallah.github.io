@@ -1,7 +1,7 @@
 {
   "name": "samy-difallah.github.io",
   "version": "1.0.0",
-  "description": "Samy DIFALLAH | Portfolio",
+  "description": "Samy Difallah | Portfolio",
   "scripts": {
     "build": "npx @11ty/eleventy",
     "serve": "npx @11ty/eleventy --serve",
