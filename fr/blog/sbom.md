@@ -68,7 +68,7 @@ Voici un SBOM raccourci au format CycloneDX pour une application web fictive, `e
 
 Les éléments minimaux sont tous là : l'auteur et l'horodatage dans `metadata`, le nom, la version et le PURL de chaque composant, et les relations dans `dependencies`. C'est ce dernier bloc qui indique que Jinja2 n'est pas utilisé directement par l'application, mais arrive par Flask. Si une vulnérabilité est publiée demain dans Jinja2, ce SBOM montre qu'`example-app` 1.4.0 embarque la version vulnérable, et par quelle chaîne de dépendances.
 
-Un vrai SBOM contient beaucoup plus de composants et de champs, comme les licences ou les empreintes cryptographiques. Les formats eux-mêmes, CycloneDX et SPDX, méritent un article à part.
+Un vrai SBOM contient beaucoup plus de composants et de champs, comme les licences ou les empreintes cryptographiques. Les formats eux-mêmes, CycloneDX et SPDX, font l'objet d'[un article à part](/fr/blog/sbom-formats/).
 
 ## Pourquoi maintenant
 
