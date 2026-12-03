@@ -112,3 +112,8 @@ html {
 .article-body a:hover {
     color: var(--color-blue-400);
 }
+
+/* Long field names in table cells ("metadata.timestamp") may break, so tables fit on phones */
+.article-body td code {
+    overflow-wrap: anywhere;
+}
