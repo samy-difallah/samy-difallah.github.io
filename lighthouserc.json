@@ -12,7 +12,9 @@
         "/en/blog/cyber-resilience-act/",
         "/fr/blog/cyber-resilience-act/",
         "/en/blog/sbom/",
-        "/fr/blog/sbom/"
+        "/fr/blog/sbom/",
+        "/en/blog/sbom-formats/",
+        "/fr/blog/sbom-formats/"
       ],
       "settings": {
         "skipAudits": ["robots-txt"]
