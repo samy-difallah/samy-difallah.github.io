@@ -133,7 +133,7 @@ Pour un PSIRT, un SBOM est avant tout un moyen de répondre vite à la question 
 Mais un SBOM ne donne qu'un point de départ :
 
 - **Un composant vulnérable n'est pas toujours une vulnérabilité exploitable.** Le produit peut ne pas utiliser la fonction vulnérable, ou ne pas l'exposer. La corrélation des SBOM avec les bases de vulnérabilités génère beaucoup de faux positifs, et chacun doit être analysé. Les documents VEX (Vulnerability Exploitability eXchange) existent pour indiquer aux clients quelles vulnérabilités n'impactent pas le produit.
-- **La corrélation dépend des identifiants.** Sans PURL ou CPE correct, un composant ne peut pas être retrouvé de façon fiable dans les bases de vulnérabilités : soit il est manqué, soit il est confondu avec un autre. Ces identifiants méritent un article à part.
+- **La corrélation dépend des identifiants.** Sans PURL ou CPE correct, un composant ne peut pas être retrouvé de façon fiable dans les bases de vulnérabilités : soit il est manqué, soit il est confondu avec un autre. Ces identifiants font l'objet d'[un article à part](/fr/blog/cpe-purl/).
 - **Un SBOM ne vaut que ce que vaut sa source.** Un SBOM incomplet donne un faux sentiment de sécurité, ce qui peut être pire que pas de SBOM du tout.
 
 ## Encore plus nécessaire avec l'IA

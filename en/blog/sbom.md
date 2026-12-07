@@ -133,7 +133,7 @@ For a PSIRT, an SBOM is above all a way to answer "are we affected?" quickly. Wh
 But an SBOM only gives a starting point:
 
 - **A vulnerable component is not always an exploitable vulnerability.** The product may not use the affected function, or may not expose it. Matching SBOMs against vulnerability databases produces many results that do not apply, and each one has to be analyzed. VEX (Vulnerability Exploitability eXchange) documents exist to tell customers which ones do not.
-- **The matching depends on identifiers.** Without a correct PURL or CPE, a component cannot be found reliably in vulnerability databases: it is either missed, or confused with another one. These identifiers deserve an article of their own.
+- **The matching depends on identifiers.** Without a correct PURL or CPE, a component cannot be found reliably in vulnerability databases: it is either missed, or confused with another one. These identifiers have [an article of their own](/en/blog/cpe-purl/).
 - **An SBOM is only as good as its source.** An incomplete SBOM gives a false sense of security, which can be worse than no SBOM at all.
 
 ## Even more necessary with AI
