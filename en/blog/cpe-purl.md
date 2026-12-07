@@ -5,7 +5,7 @@ date: 2026-12-07
 order: 1
 ---
 
-An [SBOM](/en/blog/sbom/) lists the components of a product. To know whether the product is affected by a vulnerability, each of these components then has to be found in vulnerability databases. A name and a version are rarely enough for that: the same name can refer to several different components, and the same component can have different names depending on where it is looked up.
+An [SBOM](/en/blog/sbom/) lists the components of a product. To know whether the product is affected by a vulnerability, each of these components then has to be found in [vulnerability databases](/en/blog/vulnerability-databases/). A name and a version are rarely enough for that: the same name can refer to several different components, and the same component can have different names depending on where it is looked up.
 
 This is what identifiers are for. Two of them are used almost everywhere: CPE, which comes from the NVD, and PURL, which comes from package managers. This article explains how each one is built, which databases use them, how tools rely on them, and what happens when an SBOM has neither.
 

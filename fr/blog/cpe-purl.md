@@ -5,7 +5,7 @@ date: 2026-12-07
 order: 1
 ---
 
-Un [SBOM](/fr/blog/sbom/) liste les composants d'un produit. Pour savoir si le produit est impacté par une vulnérabilité, il faut ensuite retrouver chacun de ces composants dans les bases de vulnérabilités. Un nom et une version suffisent rarement : un même nom peut désigner plusieurs composants différents, et un même composant peut porter des noms différents selon l'endroit où on le cherche.
+Un [SBOM](/fr/blog/sbom/) liste les composants d'un produit. Pour savoir si le produit est impacté par une vulnérabilité, il faut ensuite retrouver chacun de ces composants dans les [bases de vulnérabilités](/fr/blog/vulnerability-databases/). Un nom et une version suffisent rarement : un même nom peut désigner plusieurs composants différents, et un même composant peut porter des noms différents selon l'endroit où on le cherche.
 
 C'est le rôle des identifiants. Deux d'entre eux sont utilisés presque partout : le CPE, qui vient de NVD, et le PURL, qui vient des gestionnaires de paquets. Cet article explique comment chacun est construit, quelles bases les utilisent, comment les outils s'en servent, et ce qui se passe quand un SBOM n'a ni l'un ni l'autre.
 
