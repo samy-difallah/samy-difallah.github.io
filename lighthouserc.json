@@ -14,7 +14,9 @@
         "/en/blog/sbom/",
         "/fr/blog/sbom/",
         "/en/blog/sbom-formats/",
-        "/fr/blog/sbom-formats/"
+        "/fr/blog/sbom-formats/",
+        "/en/blog/cpe-purl/",
+        "/fr/blog/cpe-purl/"
       ],
       "settings": {
         "skipAudits": ["robots-txt"]
