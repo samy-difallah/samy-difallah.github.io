@@ -16,7 +16,9 @@
         "/en/blog/sbom-formats/",
         "/fr/blog/sbom-formats/",
         "/en/blog/cpe-purl/",
-        "/fr/blog/cpe-purl/"
+        "/fr/blog/cpe-purl/",
+        "/en/blog/vulnerability-databases/",
+        "/fr/blog/vulnerability-databases/"
       ],
       "settings": {
         "skipAudits": ["robots-txt"]
