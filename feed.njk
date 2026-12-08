@@ -1,0 +1,32 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+languages: ["en", "fr"]
+permalink: "/{{ lang }}/blog/feed.xml"
+eleventyExcludeFromCollections: true
+---
+{#- RSS 2.0 feed of the blog, one per language, newest article first, with each article in full.
+    renderTransforms makes the article's links absolute, since a feed reader shows it outside the site.
+    Its date is the article's publication date, which stays the same when an article is edited. -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Blog | Samy Difallah</title>
+        <link>{{ site.url }}/{{ lang }}/blog/</link>
+        <atom:link href="{{ site.url }}{{ page.url }}" rel="self" type="application/rss+xml"/>
+        <description>{{ translations[lang].blog_intro }}</description>
+        <language>{{ lang }}</language>
+        <lastBuildDate>{{ collections["posts_" + lang] | getNewestCollectionItemDate | dateToRfc822 }}</lastBuildDate>
+        {%- for post in collections["posts_" + lang] %}
+        <item>
+            <title>{{ post.data.title }}</title>
+            <link>{{ site.url }}{{ post.url }}</link>
+            <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+            <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+            <description>{{ post.content | renderTransforms(post.data.page, site.url) }}</description>
+        </item>
+        {%- endfor %}
+    </channel>
+</rss>

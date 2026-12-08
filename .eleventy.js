@@ -1,8 +1,13 @@
 const postcss = require("postcss");
 const tailwindcss = require("@tailwindcss/postcss");
+const { rssPlugin } = require("@11ty/eleventy-plugin-rss");
 const icons = require("./_data/icons.js");
 
 module.exports = function(eleventyConfig) {
+    // Filters for the RSS feeds (feed.njk): dates in RFC 822, date of the newest article,
+    // and renderTransforms, which makes the links of an article absolute for feed readers
+    eleventyConfig.addPlugin(rssPlugin);
+
     eleventyConfig.addPassthroughCopy("assets");
     eleventyConfig.addPassthroughCopy("js");
     // Google Search Console ownership check: copied as is, and not rendered as a template
