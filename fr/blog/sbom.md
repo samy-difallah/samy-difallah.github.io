@@ -7,7 +7,7 @@ order: 2
 
 Quand la vulnérabilité Log4Shell a été rendue publique en décembre 2021, la première question pour chaque éditeur était simple : lesquels de nos produits sont impactés par Log4j, et dans quelles versions ? Pour beaucoup d'entre eux, y répondre a pris des jours. Log4j était rarement une dépendance directe : la bibliothèque était tirée par d'autres dépendances, parfois plusieurs niveaux plus bas, ou intégrée dans un composant tiers. Un [PSIRT](/fr/blog/psirt-vs-csirt/) ne peut pas qualifier une vulnérabilité sur un produit avant de savoir si ce produit est impacté.
 
-Un SBOM (Software Bill of Materials, ou nomenclature logicielle) doit permettre de répondre en quelques minutes. Cet article présente ce que contient un SBOM, pourquoi il est devenu une exigence en quelques années, comment en générer un, et quelles sont ses limites.
+Un SBOM (Software Bill of Materials, ou nomenclature logicielle) doit permettre de répondre en quelques minutes. On verra ici ce que contient un SBOM, comment il est devenu une exigence en quelques années seulement, comment en générer un, et où sont ses limites.
 
 ## Ce qu'est un SBOM
 
@@ -21,7 +21,7 @@ En 2021, la NTIA américaine a défini les [éléments minimaux](https://www.nti
 - **les relations de dépendance** : quel composant en inclut quel autre ;
 - **l'auteur des données du SBOM** et **un horodatage** : qui a produit le SBOM, et quand.
 
-Un SBOM est aussi fait pour être lu par des machines, pas par des personnes. Il est écrit dans un format standard, principalement CycloneDX ou SPDX, pour que des outils puissent le générer, l'échanger et le corréler avec les bases de vulnérabilités.
+Un SBOM est aussi surtout destiné aux machines. Il est écrit dans un format standard, principalement CycloneDX ou SPDX, pour que des outils puissent le générer, l'échanger et le corréler avec les bases de vulnérabilités.
 
 ## Un petit exemple
 
@@ -74,10 +74,10 @@ Un vrai SBOM contient beaucoup plus de composants et de champs, comme les licenc
 
 L'idée n'est pas nouvelle : les outils d'analyse de composition logicielle (SCA) inventorient les dépendances depuis des années. Ce qui a changé, c'est que quelques événements ont fait passer le SBOM de bonne pratique à exigence :
 
-- **L'attaque SolarWinds**, révélée en décembre 2020, a montré comment la compromission d'un fournisseur, une attaque sur la chaîne d'approvisionnement logicielle, peut toucher des milliers de clients par une seule mise à jour.
-- **L'Executive Order 14028** américain, en mai 2021, a demandé aux éditeurs qui vendent des logiciels à l'administration fédérale américaine de fournir un SBOM. Les éléments minimaux de la NTIA ont été publiés deux mois plus tard.
-- **Log4Shell**, en décembre 2021, a montré à grande échelle ce qui se passe quand les éditeurs ne maîtrisent pas les composants de leurs produits.
-- **Le [Cyber Resilience Act](/fr/blog/cyber-resilience-act/)** impose aux fabricants d'identifier les composants de leurs produits et de les documenter dans un SBOM, dans un format couramment utilisé et lisible par machine, couvrant au minimum les dépendances de premier niveau. Le SBOM fait partie de la documentation technique : il n'a pas à être publié, mais doit être fourni aux autorités sur demande.
+- L'attaque SolarWinds, révélée en décembre 2020, a montré comment la compromission d'un fournisseur, une attaque sur la chaîne d'approvisionnement logicielle, peut toucher des milliers de clients par une seule mise à jour.
+- L'Executive Order 14028 américain, en mai 2021, a demandé aux éditeurs qui vendent des logiciels à l'administration fédérale américaine de fournir un SBOM. Les éléments minimaux de la NTIA ont été publiés deux mois plus tard.
+- Log4Shell, en décembre 2021, a montré à grande échelle ce qui se passe quand les éditeurs ne maîtrisent pas les composants de leurs produits.
+- Le [Cyber Resilience Act](/fr/blog/cyber-resilience-act/) impose aux fabricants d'identifier les composants de leurs produits et de les documenter dans un SBOM, dans un format couramment utilisé et lisible par machine, couvrant au minimum les dépendances de premier niveau. Le SBOM fait partie de la documentation technique : il n'a pas à être publié, mais doit être fourni aux autorités sur demande.
 - En Allemagne, la directive technique [TR-03183](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html) du BSI décrit plus en détail ce qu'un SBOM devrait contenir pour répondre au CRA.
 
 Il y a aussi une raison plus simple : la plus grande partie du code d'un produit moderne n'est pas écrite par l'éditeur. Les composants open source et tiers en représentent une large part, et chacun élargit la surface d'attaque avec ses propres vulnérabilités.
@@ -132,20 +132,20 @@ Pour un PSIRT, un SBOM est avant tout un moyen de répondre vite à la question 
 
 Mais un SBOM ne donne qu'un point de départ :
 
-- **Un composant vulnérable n'est pas toujours une vulnérabilité exploitable.** Le produit peut ne pas utiliser la fonction vulnérable, ou ne pas l'exposer. La corrélation des SBOM avec les bases de vulnérabilités génère beaucoup de faux positifs, et chacun doit être analysé. Les documents VEX (Vulnerability Exploitability eXchange) existent pour indiquer aux clients quelles vulnérabilités n'impactent pas le produit.
-- **La corrélation dépend des identifiants.** Sans PURL ou CPE correct, un composant ne peut pas être retrouvé de façon fiable dans les bases de vulnérabilités : soit il est manqué, soit il est confondu avec un autre. Ces identifiants font l'objet d'[un article à part](/fr/blog/cpe-purl/).
-- **Un SBOM ne vaut que ce que vaut sa source.** Un SBOM incomplet donne un faux sentiment de sécurité, ce qui peut être pire que pas de SBOM du tout.
+- Un composant vulnérable n'est pas toujours une vulnérabilité exploitable. Le produit peut ne pas utiliser la fonction vulnérable, ou ne pas l'exposer. La corrélation des SBOM avec les bases de vulnérabilités génère beaucoup de faux positifs, et chacun doit être analysé. Les documents VEX (Vulnerability Exploitability eXchange) existent pour indiquer aux clients quelles vulnérabilités n'impactent pas le produit.
+- La corrélation dépend des identifiants. Sans PURL ou CPE correct, un composant ne peut pas être retrouvé de façon fiable dans les bases de vulnérabilités : soit il est manqué, soit il est confondu avec un autre. Ces identifiants font l'objet d'[un article à part](/fr/blog/cpe-purl/).
+- Un SBOM ne vaut que ce que vaut sa source. Un SBOM incomplet donne un faux sentiment de sécurité, ce qui peut être pire que pas de SBOM du tout.
 
 ## Encore plus nécessaire avec l'IA
 
 Les outils d'IA aident désormais à découvrir des vulnérabilités plus vite qu'avant, et 2026 en a donné plusieurs exemples. En octobre, deux vulnérabilités dans l'interpréteur PHP lui-même, CVE-2026-109618 et CVE-2026-109619, surnommées PHP2Shell, ont été rendues publiques avec un score CVSS 4.0 de 9,2. Elles permettent une exécution de code à distance et impactent PHP de la version 5.4 jusqu'aux versions correctives 8.2.35, 8.3.36, 8.4.27 et 8.5.12. Plusieurs des équipes créditées de leur découverte [ont indiqué avoir utilisé des modèles d'IA](https://www.tenable.com/blog/php2shell-cve-2026-109618-cve-2026-109619-frequently-asked-questions-about-critical-php-remote) dans leurs recherches. La CISA les a ajoutées toutes les deux à son [catalogue Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) le 26 octobre. Un mois plus tard, le 19 novembre, PHP a corrigé 18 autres vulnérabilités, dont sept jugées critiques.
 
-PHP fait tourner une large part des sites web, mais aussi les interfaces web de nombreux produits IT, comme les consoles d'administration d'équipements réseau et de sécurité. Pour leurs éditeurs, la première question était la même qu'avec Log4Shell, et PHP2Shell illustre plusieurs points de cet article :
+PHP fait tourner une large part des sites web, mais aussi les interfaces web de nombreux produits IT, comme les consoles d'administration d'équipements réseau et de sécurité. Pour leurs éditeurs, la première question était la même qu'avec Log4Shell, et PHP2Shell se heurte à plusieurs des limites décrites plus haut :
 
-- **L'environnement d'exécution est aussi un composant.** PHP n'apparaît pas dans le `composer.json` d'une application : c'est l'interpréteur sur lequel elle tourne. Un SBOM généré uniquement à partir des fichiers de dépendances de l'application le manque ; un SBOM du produit complet, système d'exploitation compris, le voit.
-- **Le numéro de version ne suffit pas.** Les distributions Linux rétroportent souvent les correctifs sans changer le numéro de version amont : le paquet PHP 8.2 d'une distribution peut être corrigé alors que sa version semble vulnérable. L'identifiant doit indiquer d'où vient le paquet, ce que fait un PURL comme `pkg:deb/debian/php8.2`.
-- **Les versions en fin de vie restent vulnérables.** Les branches antérieures à 8.2 n'ont reçu aucune version corrective officielle. Un SBOM montre quels produits embarquent encore une telle version, et nécessitent plus qu'une simple mise à jour.
-- **Ce qui est installé n'est pas toujours ce qui s'exécute.** Mettre à jour le paquet sur le disque ne change pas les processus PHP-FPM déjà lancés : il [faut les redémarrer](https://cloud.google.com/blog/products/identity-security/responding-to-core-php-vulnerabilities-cve-2026-109618-cve-2026-109619). Seule une vue runtime le montre.
+- L'environnement d'exécution est aussi un composant. PHP n'apparaît pas dans le `composer.json` d'une application : c'est l'interpréteur sur lequel elle tourne. Un SBOM généré uniquement à partir des fichiers de dépendances de l'application le manque ; un SBOM du produit complet, système d'exploitation compris, le voit.
+- Le numéro de version ne suffit pas. Les distributions Linux rétroportent souvent les correctifs sans changer le numéro de version amont : le paquet PHP 8.2 d'une distribution peut être corrigé alors que sa version semble vulnérable. L'identifiant doit indiquer d'où vient le paquet, ce que fait un PURL comme `pkg:deb/debian/php8.2`.
+- Les versions en fin de vie restent vulnérables. Les branches antérieures à 8.2 n'ont reçu aucune version corrective officielle. Un SBOM montre quels produits embarquent encore une telle version, et nécessitent plus qu'une simple mise à jour.
+- Ce qui est installé n'est pas toujours ce qui s'exécute. Mettre à jour le paquet sur le disque ne change pas les processus PHP-FPM déjà lancés : il [faut les redémarrer](https://cloud.google.com/blog/products/identity-security/responding-to-core-php-vulnerabilities-cve-2026-109618-cve-2026-109619). Seule une vue runtime le montre.
 
 Plus tôt dans l'année, Copy Fail, Dirty Frag et Fragnesia, trois vulnérabilités d'élévation de privilèges dans le noyau Linux, ont été rendues publiques en quelques semaines, dont au moins deux découvertes avec des outils d'IA. Pour un produit qui embarque Linux, le SBOM donne la version du noyau, mais pas les modules compilés, et c'est souvent ce qui détermine si le produit est exploitable.
 
@@ -155,10 +155,10 @@ Plus de vulnérabilités découvertes plus vite, c'est moins de temps pour quali
 
 J'ai moi-même généré des SBOM, surtout pour des tests, avec des outils comme Syft. En produire un est facile ; en produire un bon ne l'est pas. Les difficultés que j'ai rencontrées sont surtout celles-ci :
 
-- **La qualité.** Deux outils peuvent donner des résultats différents pour le même produit, et un SBOM peut sembler complet tout en manquant des composants, ou lister des composants qui ne sont pas dans le produit.
-- **Les identifiants manquants.** Les composants sans PURL ni CPE, ou avec un identifiant faux, ne peuvent pas être corrélés avec les bases de vulnérabilités, et la correction doit souvent se faire à la main.
-- **Les firmwares et produits matériels.** Les outils sont faits pour des écosystèmes logiciels avec des gestionnaires de paquets. Un firmware contient souvent des binaires fournis par des tiers, sans métadonnées, et le SBOM dépend alors de ce que les fournisseurs veulent et peuvent fournir.
-- **La gestion des dépendances.** Les plages de versions, plusieurs versions de la même bibliothèque dans un produit, le code tiers copié dans les sources ou les dépendances de développement mélangées à celles d'exécution rendent plus difficile de savoir ce qui est réellement livré.
+- Deux outils peuvent donner des résultats différents pour le même produit, et un SBOM peut sembler complet tout en manquant des composants, ou lister des composants qui ne sont pas dans le produit.
+- Les composants sans PURL ni CPE, ou avec un identifiant faux, ne peuvent pas être corrélés avec les bases de vulnérabilités, et la correction doit souvent se faire à la main.
+- Les firmwares et les produits matériels posent plus de problèmes : les outils sont faits pour des écosystèmes logiciels avec des gestionnaires de paquets. Un firmware contient souvent des binaires fournis par des tiers, sans métadonnées, et le SBOM dépend alors de ce que les fournisseurs veulent et peuvent fournir.
+- Les plages de versions, plusieurs versions de la même bibliothèque dans un produit, le code tiers copié dans les sources ou les dépendances de développement mélangées à celles d'exécution rendent plus difficile de savoir ce qui est réellement livré.
 
 ## En bref
 
