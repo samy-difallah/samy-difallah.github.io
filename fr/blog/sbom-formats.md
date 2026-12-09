@@ -7,7 +7,7 @@ order: 1
 
 Un [SBOM](/fr/blog/sbom/) n'est utile que si des outils peuvent le lire : l'outil qui le génère, la plateforme qui le stocke, le scanner qui le corrèle avec les bases de vulnérabilités, et le client ou l'autorité qui le reçoit. Pour cela, il doit être écrit dans un format standard. Deux formats couvrent la quasi-totalité des usages réels : CycloneDX et SPDX.
 
-Ils décrivent la même chose, mais ne viennent pas du même endroit et ne sont pas organisés de la même façon. Cet article présente l'origine de chacun, montre le même SBOM dans les deux formats, puis ce qui les distingue, ce qu'exigent les réglementations, et ce qui se perd quand on convertit de l'un à l'autre.
+Ils décrivent la même chose, mais ils ont des origines différentes et s'organisent autrement. Je reviens ici sur l'origine de chacun et je montre le même SBOM dans les deux formats, puis ce qui les distingue, ce qu'exigent les réglementations, et ce qui se perd quand on convertit de l'un à l'autre.
 
 ## Deux formats, deux origines
 
@@ -120,7 +120,7 @@ Aucune réglementation ne tranche entre les deux :
 - Le [Cyber Resilience Act](/fr/blog/cyber-resilience-act/) demande un SBOM dans un format couramment utilisé et lisible par machine, sans en nommer aucun. La Commission peut préciser le format plus tard par un acte d'exécution.
 - En Allemagne, la [TR-03183-2](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html) du BSI est plus précise : dans sa version 2.1.0, elle accepte CycloneDX à partir de la version 1.6 ou SPDX à partir de la version 3.0.1, en JSON ou en XML.
 
-Ce dernier point compte en pratique : un SBOM SPDX 2.3, ce que produisent beaucoup d'outils aujourd'hui, n'atteint pas la version minimale du BSI, alors qu'un SBOM CycloneDX 1.6 l'atteint.
+En pratique, un SBOM SPDX 2.3, ce que produisent beaucoup d'outils aujourd'hui, n'atteint pas la version minimale du BSI, alors qu'un SBOM CycloneDX 1.6 l'atteint.
 
 ## Convertir d'un format à l'autre
 
@@ -138,8 +138,8 @@ Je travaille principalement avec CycloneDX. Avec l'arrivée des nouvelles exigen
 
 Les SBOM que je reçois des fournisseurs ne sont pas toujours dans ce format, ni toujours dans leur forme d'origine :
 
-- **Du CycloneDX, mais modifié.** Beaucoup sont passés par une plateforme comme Dependency-Track avant de me parvenir. Une telle plateforme ne restitue pas le fichier d'origine : elle génère un nouveau SBOM à partir de ses propres données, comme le montre le test ci-dessous.
-- **Du CSV.** Surtout pour les produits matériels et les firmwares, certains fournisseurs envoient encore leur liste de composants sous forme de tableur.
+- Beaucoup arrivent en CycloneDX, mais modifiés : ils sont passés par une plateforme comme Dependency-Track avant de me parvenir. Une telle plateforme ne restitue pas le fichier d'origine : elle génère un nouveau SBOM à partir de ses propres données, comme le montre le test ci-dessous.
+- Certains fournisseurs, surtout pour les produits matériels et les firmwares, envoient encore leur liste de composants en CSV, sous forme de tableur.
 
 Pour le vérifier sur un cas concret, j'ai importé un petit SBOM de test dans Dependency-Track 5.2.1, l'une de ses dernières versions, puis je l'ai exporté à nouveau. Ce SBOM de test reprenait l'exemple de cet article en CycloneDX 1.6, avec Werkzeug et Requests en plus et le plus de champs renseignés possible. Les composants sont ressortis intacts : fournisseur, version, empreinte, licence, PURL, CPE, références externes et graphe de dépendances. Ce qui a changé, c'est tout ce qui identifie le document lui-même :
 
@@ -152,11 +152,11 @@ Pour le vérifier sur un cas concret, j'ai importé un petit SBOM de test dans D
 | `lifecycles`, `properties` | phase de build, identifiant du build, commit | supprimés |
 | `bom-ref` | nom du produit et PURL | nouveaux UUID à chaque export |
 
-Pour celui qui reçoit un tel fichier, cela a trois conséquences :
+Pour celui qui reçoit un tel fichier, cela pose trois problèmes :
 
-- **La provenance est perdue.** Plus rien n'indique quel build le SBOM décrit, quand il a été généré, ni avec quel outil.
-- **La version baisse.** Un SBOM CycloneDX 1.6 ressort en 1.5, sous le minimum du BSI cité plus haut.
-- **Les références ne correspondent plus.** Un document VEX qui désigne des composants du SBOM d'origine par leur `bom-ref`, ou par un BOM-Link construit à partir du `serialNumber`, ne trouve plus rien dans l'export. Deux exports du même projet ne peuvent même pas être rapprochés entre eux.
+- La provenance est perdue. Plus rien n'indique quel build le SBOM décrit, quand il a été généré, ni avec quel outil.
+- La version baisse. Un SBOM CycloneDX 1.6 ressort en 1.5, sous le minimum du BSI cité plus haut.
+- Les références ne correspondent plus. Un document VEX qui désigne des composants du SBOM d'origine par leur `bom-ref`, ou par un BOM-Link construit à partir du `serialNumber`, ne trouve plus rien dans l'export. Deux exports du même projet ne peuvent même pas être rapprochés entre eux.
 
 Ce n'est pas un bug. Dependency-Track est une plateforme d'analyse : elle stocke les composants dans son propre modèle et construit un nouveau document à la demande. Mais un SBOM exporté d'une telle plateforme n'est plus le SBOM du fournisseur : mieux vaut demander le fichier tel qu'il a été généré, et le conserver à côté de la plateforme.
 
@@ -166,10 +166,10 @@ J'ai converti dans les deux sens, et les pertes sont réelles. De CycloneDX vers
 
 Dans la plupart des cas, le choix est fait par d'autres : par les outils déjà en place, par ce que demandent les clients, et par des référentiels comme la TR-03183 du BSI. Quelques repères peuvent tout de même aider :
 
-- **Pour la gestion des vulnérabilités**, CycloneDX est souvent le plus simple : il est largement pris en charge par les outils de sécurité, et il peut porter les informations VEX dans le même format.
-- **Pour la conformité des licences**, SPDX reste la référence, et ses identifiants de licence sont utilisés partout.
-- **Choisir une version, pas seulement un format** : CycloneDX 1.6 ou SPDX 3.0.1 pour atteindre le minimum du BSI, et vérifier ce que le destinataire sait lire.
-- **Accepter les deux** pour les SBOM reçus des fournisseurs, et convertir le moins possible.
+- Pour la gestion des vulnérabilités, CycloneDX est souvent le plus simple : il est largement pris en charge par les outils de sécurité, et il peut porter les informations VEX dans le même format.
+- Pour la conformité des licences, SPDX reste la référence, et ses identifiants de licence sont utilisés partout.
+- Vérifier la version autant que le format : CycloneDX 1.6 ou SPDX 3.0.1 atteignent le minimum du BSI, encore faut-il que le destinataire sache les lire.
+- Accepter les deux pour les SBOM reçus des fournisseurs, et convertir le moins possible.
 
 Le format compte moins que le contenu. Un SBOM CycloneDX ou SPDX sans identifiants ni dépendances est valide, mais il ne dira pas à un PSIRT si un produit est impacté.
 
