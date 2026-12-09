@@ -7,7 +7,7 @@ order: 1
 
 Pendant longtemps, la sécurité d'un produit vendu dans l'UE a surtout reposé sur la bonne volonté du fabricant. Certains éditeurs avaient un PSIRT, publiaient des bulletins et corrigeaient leurs produits pendant des années ; d'autres livraient un produit et ne le mettaient plus jamais à jour. Le Cyber Resilience Act (CRA) met fin à cette différence : la cybersécurité devient une condition de mise sur le marché européen, au même titre que la sécurité électrique, avec le marquage CE pour l'attester.
 
-Cet article présente ce qu'est le CRA, les produits auxquels il s'applique, ce qu'il exige des fabricants, et la partie qui concerne le plus un PSIRT : le traitement des vulnérabilités et leur signalement aux autorités.
+Je présente ici ce qu'est le CRA, les produits auxquels il s'applique et ce qu'il exige des fabricants. Pour un PSIRT, l'essentiel se joue sur le traitement des vulnérabilités et leur signalement aux autorités : c'est là que je m'attarde le plus.
 
 ## Ce qu'est le CRA
 
@@ -57,16 +57,16 @@ Le fabricant doit aussi fixer une période d'assistance, pendant laquelle il cor
 
 La seconde partie de l'annexe I porte sur le traitement des vulnérabilités, c'est-à-dire l'essentiel du travail d'un [PSIRT](/fr/blog/psirt-vs-csirt/). Le fabricant doit :
 
-- **identifier les composants du produit**, et les documenter dans une nomenclature logicielle (SBOM), dans un format couramment utilisé et lisible par une machine, couvrant au moins les dépendances de premier niveau ;
-- **corriger les vulnérabilités sans délai**, par des mises à jour de sécurité, distinctes des mises à jour fonctionnelles lorsque c'est possible ;
-- **tester et examiner** régulièrement la sécurité du produit ;
-- **publier des informations sur les vulnérabilités corrigées** : une description, les produits concernés, l'impact et la gravité, et la manière d'y remédier ;
-- **avoir une politique de divulgation coordonnée des vulnérabilités**, et une adresse de contact pour les signaler ;
-- **diffuser les mises à jour de manière sécurisée**, sans délai et gratuitement, avec des bulletins expliquant quoi faire.
+- identifier les composants du produit, et les documenter dans une nomenclature logicielle (SBOM), dans un format couramment utilisé et lisible par une machine, couvrant au moins les dépendances de premier niveau ;
+- corriger les vulnérabilités sans délai, par des mises à jour de sécurité, distinctes des mises à jour fonctionnelles lorsque c'est possible ;
+- tester et examiner régulièrement la sécurité du produit ;
+- publier des informations sur les vulnérabilités corrigées : une description, les produits impactés, l'impact et la gravité, et la manière d'y remédier ;
+- avoir une politique de divulgation coordonnée des vulnérabilités, et une adresse de contact pour les signaler ;
+- diffuser les mises à jour de manière sécurisée, sans délai et gratuitement, avec des bulletins expliquant quoi faire.
 
 En vertu de l'[article 13, paragraphe 6](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R2847), un fabricant qui trouve une vulnérabilité dans un composant qu'il utilise, open source compris, doit aussi la signaler à la personne ou à l'organisation qui maintient ce composant.
 
-Rien de tout cela n'est nouveau pour un PSIRT mature : ce sont les pratiques décrites par le [PSIRT Services Framework du FIRST](https://www.first.org/standards/frameworks/psirts/psirt_services_framework_v1.1) (en anglais) et par les normes ISO/IEC 29147 et 30111. Ce qui change, c'est qu'elles ne sont plus de bonnes pratiques, mais une obligation légale.
+Rien de tout cela n'est nouveau pour un PSIRT mature : ce sont les pratiques décrites par le [PSIRT Services Framework du FIRST](https://www.first.org/standards/frameworks/psirts/psirt_services_framework_v1.1) (en anglais) et par les normes ISO/IEC 29147 et 30111. La différence, c'est que la loi les impose désormais.
 
 ## Le signalement aux autorités
 
@@ -86,14 +86,14 @@ Le fabricant doit aussi informer les utilisateurs du produit, et leur indiquer c
 
 Une erreur de lecture fréquente consiste à penser que toute vulnérabilité grave doit être signalée sous 24 heures. Ce n'est pas le cas : l'obligation vise les vulnérabilités **exploitées**, et non celles qui sont seulement **exploitables**. Le CRA définit une vulnérabilité activement exploitée comme une vulnérabilité pour laquelle il existe des éléments de preuve fiables qu'un acteur malveillant l'a exploitée dans un système sans l'autorisation de son propriétaire. Une vulnérabilité découverte de bonne foi, par un chercheur ou lors de tests, n'en fait pas partie.
 
-Quelques exemples aident à y voir clair :
+Quatre cas montrent où passe la limite :
 
-- **Un chercheur signale une faille critique d'exécution de code à distance**, avec un score CVSS de 9,8, via l'adresse de contact de l'éditeur. Rien n'indique que quelqu'un l'a utilisée. C'est une vulnérabilité à corriger et à divulguer au titre de l'annexe I, mais elle ne déclenche pas de signalement au titre de l'article 14.
-- **Le chercheur publie une preuve de concept fonctionnelle.** La vulnérabilité est désormais plus facile à exploiter, mais un exploit public n'est pas, à lui seul, la preuve qu'un acteur malveillant l'a utilisée. Toujours pas de signalement, mais le correctif devient encore plus urgent, et la situation doit être surveillée de près.
-- **Un client découvre que des attaquants sont entrés dans l'un de ses équipements par cette faille.** Il existe maintenant une preuve fiable d'exploitation, dans le système du client. Le délai de 24 heures commence quand le fabricant en a connaissance.
-- **Des attaquants compromettent le serveur de mises à jour du fabricant et diffusent une mise à jour malveillante.** Aucune vulnérabilité du produit n'est forcément en cause, mais c'est un incident grave ayant un impact sur la sécurité du produit, et il doit être signalé.
+- Un chercheur signale une faille critique d'exécution de code à distance, avec un score CVSS de 9,8, via l'adresse de contact de l'éditeur. Rien n'indique que quelqu'un l'a utilisée. C'est une vulnérabilité à corriger et à divulguer au titre de l'annexe I, mais elle ne déclenche pas de signalement au titre de l'article 14.
+- Le chercheur publie ensuite une preuve de concept fonctionnelle. La vulnérabilité est désormais plus facile à exploiter, mais un exploit public n'est pas, à lui seul, la preuve qu'un acteur malveillant l'a utilisée. Toujours pas de signalement, mais le correctif devient encore plus urgent, et la situation doit être surveillée de près.
+- Un client découvre que des attaquants sont entrés dans l'un de ses équipements par cette faille. Il existe maintenant une preuve fiable d'exploitation, dans le système du client. Le délai de 24 heures commence quand le fabricant en a connaissance.
+- Des attaquants compromettent le serveur de mises à jour du fabricant et diffusent une mise à jour malveillante. Aucune vulnérabilité du produit n'est forcément en cause, mais c'est un incident grave ayant un impact sur la sécurité du produit, et il doit être signalé.
 
-L'autre face du même point : l'exploitation n'a pas besoin d'avoir lieu dans le système d'information du fabricant. Le plus souvent, elle aura lieu chez un client. Et une attaque contre les propres systèmes du fabricant ne doit être signalée au titre du CRA que si elle affecte la sécurité de ses produits.
+L'exploitation n'a pas non plus besoin d'avoir lieu dans le système d'information du fabricant : le plus souvent, elle a lieu chez un client. Et une attaque contre les propres systèmes du fabricant ne doit être signalée au titre du CRA que si elle affecte la sécurité de ses produits.
 
 ## Calendrier et sanctions
 
@@ -108,9 +108,9 @@ Les amendes peuvent atteindre 15 millions d'euros ou 2,5 % du chiffre d'affaires
 
 ## Ce que cela change en pratique
 
-Dans mon travail au sein d'un PSIRT, le CRA n'a pas tout bouleversé : traiter les vulnérabilités, les corriger et publier des bulletins faisait déjà partie du métier. Apprendre le règlement en détail a été utile en soi. Ce qu'il change surtout, c'est la vitesse. Un délai de 24 heures ne laisse pas le temps de chercher quels produits contiennent un composant donné, ni de rédiger un bulletin à la main.
+Dans mon travail au sein d'un PSIRT, le CRA n'a pas tout bouleversé : traiter les vulnérabilités, les corriger et publier des bulletins faisait déjà partie du métier. Apprendre le règlement en détail a tout de même été utile. Le vrai changement, c'est la vitesse. Un délai de 24 heures ne laisse pas le temps de chercher quels produits contiennent un composant donné, ni de rédiger un bulletin à la main.
 
-C'est pourquoi l'automatisation et les formats standards ne sont plus optionnels. Un PSIRT qui tient à jour un SBOM pour chaque produit peut savoir en quelques minutes s'il est concerné par une nouvelle vulnérabilité ; un PSIRT qui publie ses bulletins dans un format lisible par une machine, comme CSAF, permet à ses clients de les traiter aussi vite. C'est ce sur quoi je travaille aujourd'hui.
+L'automatisation et les formats standards deviennent donc indispensables. Un PSIRT qui tient à jour un SBOM pour chaque produit peut savoir en quelques minutes s'il est impacté par une nouvelle vulnérabilité ; un PSIRT qui publie ses bulletins dans un format lisible par une machine, comme CSAF, permet à ses clients de les traiter aussi vite. C'est ce sur quoi je travaille aujourd'hui.
 
 La pression augmente aussi de l'autre côté. Les outils d'IA aident désormais à trouver des vulnérabilités à un rythme qui n'était pas possible il y a quelques années, pour les défenseurs comme pour les attaquants. Dans mon propre travail, j'ai vu le nombre de vulnérabilités et d'alertes à traiter augmenter fortement, une bonne partie d'entre elles ayant été trouvées avec l'aide de l'IA. Plus de vulnérabilités trouvées plus vite, c'est plus de tri à faire, et les délais du CRA ne s'allongent pas avec le volume.
 
