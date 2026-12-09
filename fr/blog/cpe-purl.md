@@ -7,7 +7,7 @@ order: 1
 
 Un [SBOM](/fr/blog/sbom/) liste les composants d'un produit. Pour savoir si le produit est impacté par une vulnérabilité, il faut ensuite retrouver chacun de ces composants dans les [bases de vulnérabilités](/fr/blog/vulnerability-databases/). Un nom et une version suffisent rarement : un même nom peut désigner plusieurs composants différents, et un même composant peut porter des noms différents selon l'endroit où on le cherche.
 
-C'est le rôle des identifiants. Deux d'entre eux sont utilisés presque partout : le CPE, qui vient de NVD, et le PURL, qui vient des gestionnaires de paquets. Cet article explique comment chacun est construit, quelles bases les utilisent, comment les outils s'en servent, et ce qui se passe quand un SBOM n'a ni l'un ni l'autre.
+C'est le rôle des identifiants. Deux d'entre eux sont utilisés presque partout : le CPE, qui vient de NVD, et le PURL, qui vient des gestionnaires de paquets. Voyons comment chacun est construit, quelles bases les utilisent, comment les outils s'en servent, et ce qui se passe quand un SBOM n'a ni l'un ni l'autre.
 
 ## Pourquoi un nom ne suffit pas
 
@@ -42,9 +42,9 @@ Le CPE a deux points forts. Il couvre tout, y compris les systèmes d'exploitati
 
 Il a aussi des limites nettes :
 
-- **Les noms ne sont pas prévisibles.** L'éditeur et le produit sont choisis à la création du CPE, et ne correspondent pas toujours aux noms que voit un développeur ou un outil. Rien dans le paquet `jinja2` 3.1.4 de PyPI n'indique que son CPE est `palletsprojects:jinja`. Les outils qui génèrent des CPE à partir d'un nom de paquet doivent deviner, et se trompent souvent.
-- **Il dépend de quelqu'un qui l'attribue.** Un CPE n'est utile que si la base l'a ajouté à ses fiches de vulnérabilité. Depuis avril 2026, NVD n'[enrichit](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth) plus toutes les CVE : elle traite en priorité celles du catalogue KEV de la CISA, celles qui impactent des logiciels utilisés par l'administration fédérale américaine, et les logiciels critiques. Les autres sont ajoutées dans NVD, mais sans CPE, sauf si le CNA qui a publié la CVE les a fournis.
-- **Il ne dit pas d'où vient le composant.** Un même CPE couvre le projet amont et toutes les distributions qui le reconditionnent, ce qui ne tient pas compte des correctifs rétroportés.
+- Les noms ne sont pas prévisibles. L'éditeur et le produit sont choisis à la création du CPE, et ne correspondent pas toujours aux noms que voit un développeur ou un outil. Rien dans le paquet `jinja2` 3.1.4 de PyPI n'indique que son CPE est `palletsprojects:jinja`. Les outils qui génèrent des CPE à partir d'un nom de paquet doivent deviner, et se trompent souvent.
+- Il dépend de quelqu'un qui l'attribue. Un CPE n'est utile que si la base l'a ajouté à ses fiches de vulnérabilité. Depuis avril 2026, NVD n'[enrichit](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth) plus toutes les CVE : elle traite en priorité celles du catalogue KEV de la CISA, celles qui impactent des logiciels utilisés par l'administration fédérale américaine, et les logiciels critiques. Les autres sont ajoutées dans NVD, mais sans CPE, sauf si le CNA qui a publié la CVE les a fournis.
+- Il ne dit pas d'où vient le composant. Un même CPE couvre le projet amont et toutes les distributions qui le reconditionnent, ce qui ne tient pas compte des correctifs rétroportés.
 
 ## Le PURL : l'adresse dans le gestionnaire de paquets
 
@@ -70,7 +70,7 @@ Le type indique l'écosystème (`pypi`, `npm`, `maven`, `deb`…), ce qui lève 
 
 Le principal atout du PURL est qu'il se calcule au lieu de se chercher. Un outil comme Syft lit les données du gestionnaire de paquets et écrit directement le PURL, sans dictionnaire et sans deviner. C'est pourquoi la plupart des bases de vulnérabilités open source l'utilisent : [OSV](https://osv.dev/), GHSA côté GitHub, et les bulletins de nombreuses distributions Linux. Depuis la version 5.2 du format des fiches CVE, publiée en octobre 2025, un CNA peut aussi ajouter un PURL à une fiche CVE, même si cela reste facultatif.
 
-Sa limite est le revers de la même médaille : un PURL décrit un paquet issu d'un gestionnaire de paquets. Pour un produit matériel, un firmware, ou une application commerciale téléchargée sur le site d'un éditeur, il n'y a pas de type naturel. Un type `generic` existe, mais un PURL `pkg:generic/` n'est corrélé par presque aucune base de vulnérabilités.
+Sa limite tient à ce même principe : un PURL décrit un paquet issu d'un gestionnaire de paquets. Pour un produit matériel, un firmware, ou une application commerciale téléchargée sur le site d'un éditeur, il n'y a pas de type naturel. Un type `generic` existe, mais un PURL `pkg:generic/` n'est corrélé par presque aucune base de vulnérabilités.
 
 ## Côte à côte
 
@@ -84,14 +84,14 @@ Sa limite est le revers de la même médaille : un PURL décrit un paquet issu d
 | Indique d'où vient le composant | non | oui, avec le type et les qualificateurs |
 | Principales bases | NVD | OSV, GitHub, bulletins des distributions |
 
-Les deux sont complémentaires plutôt que concurrents. Les deux formats de SBOM peuvent porter les deux identifiants pour un même composant : CycloneDX a un champ `cpe` et un champ `purl`, et SPDX des entrées `cpe23Type` et `purl` dans `externalRefs`.
+Rien n'empêche un composant d'avoir les deux, et les deux formats de SBOM savent les porter : CycloneDX a un champ `cpe` et un champ `purl`, et SPDX des entrées `cpe23Type` et `purl` dans `externalRefs`.
 
 ## Comment les outils s'en servent
 
 L'identifiant d'un composant décide des bases avec lesquelles un outil peut le corréler.
 
-- **Dependency-Track** [corrèle](https://docs.dependencytrack.org/analysis-types/known-vulnerabilities/) les CPE avec NVD, et les PURL avec GHSA, OSV et Sonatype OSS Index. Un composant qui n'a ni l'un ni l'autre n'est tout simplement pas analysé.
-- **Grype** corrèle les paquets de langages (Python, npm, Go…) par leur écosystème et leur nom, avec GHSA. La corrélation par CPE avec NVD est [désactivée par défaut](https://anchore.com/blog/say-goodbye-to-false-positives/) pour la plupart de ces écosystèmes, parce qu'elle produisait trop de faux positifs ; elle reste utilisée pour les binaires et les autres composants qui n'ont pas de meilleur identifiant.
+- Dependency-Track [corrèle](https://docs.dependencytrack.org/analysis-types/known-vulnerabilities/) les CPE avec NVD, et les PURL avec GHSA, OSV et Sonatype OSS Index. Un composant qui n'a ni l'un ni l'autre n'est tout simplement pas analysé.
+- Grype corrèle les paquets de langages (Python, npm, Go…) par leur écosystème et leur nom, avec GHSA. La corrélation par CPE avec NVD est [désactivée par défaut](https://anchore.com/blog/say-goodbye-to-false-positives/) pour la plupart de ces écosystèmes, parce qu'elle produisait trop de faux positifs ; elle reste utilisée pour les binaires et les autres composants qui n'ont pas de meilleur identifiant.
 
 La tendance est la même dans la plupart des outils : le PURL quand il est disponible, le CPE faute de mieux.
 
@@ -103,17 +103,17 @@ Le problème que je rencontre le plus souvent n'est pas un identifiant faux, mai
 
 Voici un exemple illustratif, pas un cas réel, de ce qui se passe alors. Un SBOM liste un composant `json`, version `9.0.6`, et rien d'autre. L'outil d'analyse a deux options :
 
-- **Il devine.** Il génère des CPE avec n'importe quel éditeur, `cpe:2.3:a:*:json:9.0.6`, et remonte les vulnérabilités de tous les produits appelés `json` dans NVD, quels que soient leur éditeur ou leur langage. Ce sont des faux positifs, et chacun doit être qualifié à la main.
-- **Il ne devine pas.** Il ne trouve rien, et le composant paraît sain. S'il est en réalité vulnérable, c'est un faux négatif, et personne ne le saura.
+- Il devine : il génère des CPE avec n'importe quel éditeur, `cpe:2.3:a:*:json:9.0.6`, et remonte les vulnérabilités de tous les produits appelés `json` dans NVD, quels que soient leur éditeur ou leur langage. Ce sont des faux positifs, et chacun doit être qualifié à la main.
+- Il ne devine pas, ne trouve rien, et le composant paraît sain. S'il est en réalité vulnérable, c'est un faux négatif, et personne ne le saura.
 
 Avec `pkg:npm/json@9.0.6`, la question ne se pose pas : le composant est le paquet npm, et seuls ses bulletins s'appliquent. Selon l'outil et sa configuration, Dependency-Track, Trivy ou Grype tombent d'un côté ou de l'autre, mais dans les deux cas le résultat dépend d'un identifiant que le SBOM ne donnait pas.
 
 ## Ce qu'il faut demander
 
-- **Un PURL pour chaque composant issu d'un gestionnaire de paquets.** Des outils comme Syft le produisent automatiquement : le demander coûte peu au fournisseur.
-- **Un CPE pour ce que le PURL couvre mal :** matériel, firmwares, systèmes d'exploitation, logiciels commerciaux. Quand il en existe un dans le dictionnaire NVD, c'est le seul moyen de corréler ces composants avec NVD.
-- **Les deux quand c'est possible.** Ils ne renvoient pas vers les mêmes bases, et l'un peut compenser l'absence de l'autre.
-- **Vérifier la couverture à la réception.** La part des composants qui ont au moins un identifiant en dit plus sur l'utilité d'un SBOM que son format ou sa taille.
+- Un PURL pour chaque composant issu d'un gestionnaire de paquets. Des outils comme Syft le produisent automatiquement : le demander coûte peu au fournisseur.
+- Un CPE pour ce que le PURL couvre mal : matériel, firmwares, systèmes d'exploitation, logiciels commerciaux. Quand il en existe un dans le dictionnaire NVD, c'est le seul moyen de corréler ces composants avec NVD.
+- Les deux quand c'est possible. Ils ne renvoient pas vers les mêmes bases, et l'un peut compenser l'absence de l'autre.
+- À la réception, vérifier la couverture. La part des composants qui ont au moins un identifiant en dit plus sur l'utilité d'un SBOM que son format ou sa taille.
 
 Les identifiants générés après coup, en devinant à partir d'un nom, sont à prendre avec précaution : c'est souvent d'eux que viennent les faux positifs.
 
