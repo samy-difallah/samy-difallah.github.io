@@ -2,7 +2,7 @@
   "fr": {
     "title": "Samy Difallah | Portfolio",
     "tagline": "Ingénieur cybersécurité",
-    "pitch": "Je conçois des outils qui rendent la sécurité automatique et démontrable, pour les secteurs où la conformité n'est pas une option.",
+    "pitch": "Je conçois des outils qui automatisent la sécurité et la rendent démontrable, pour les secteurs réglementés.",
     "current_location": "Grenoble, France",
     "email_label": "M'envoyer un e-mail",
     "rootme_url": "https://www.root-me.org/royalewithcheese?lang=fr",
@@ -44,7 +44,7 @@
         "highlights": [
           "Réalisation d'un PoC fonctionnel qui automatise la chaîne, de la détection des vulnérabilités dans les SBOM CycloneDX jusqu'au bulletin de sécurité client.",
           "Conception d'une architecture événementielle de 15 à 20 microservices Python conteneurisés communiquant via Kafka, avec OWASP Dependency-Track comme moteur de détection.",
-          "Automatisation de la priorisation (CVSS, EPSS, KEV) et de la génération des bulletins au format CSAF 2.0, en remplacement d'une rédaction manuelle."
+          "Automatisation de la priorisation (CVSS, EPSS, KEV) et de la génération des bulletins au format CSAF 2.0, jusque-là rédigés à la main."
         ]
       },
       {
@@ -57,7 +57,7 @@
         "title": "Ingénieur logiciel & cybersécurité",
         "location": "Meylan, France",
         "summary": [
-          "Au sein d'une équipe de contrôle-commande nucléaire, j'ai pris en charge les tests et la sécurité d'une application Python servant à concevoir des armoires électriques."
+          "Dans une équipe de contrôle-commande nucléaire, j'ai pris en charge les tests et la sécurité d'une application Python servant à concevoir des armoires électriques."
         ],
         "highlights": [
           "Couverture du SRS et du code portée d'environ 10 % à 100 %, avec plus de 100 tests pytest écrits à partir des spécifications de tests que j'ai rédigées.",
@@ -165,7 +165,7 @@
   "en": {
     "title": "Samy Difallah | Portfolio",
     "tagline": "Cybersecurity Engineer",
-    "pitch": "I build tools that make security automated and provable, for industries where compliance is not optional.",
+    "pitch": "I build tools that automate security work and make it provable, for regulated industries.",
     "current_location": "Grenoble, France",
     "email_label": "Send me an email",
     "rootme_url": "https://www.root-me.org/royalewithcheese?lang=en",
@@ -207,7 +207,7 @@
         "highlights": [
           "Built a working proof of concept that automates the chain from vulnerability detection in CycloneDX SBOMs to the customer security advisory.",
           "Designed an event-driven architecture of 15-20 containerized Python microservices communicating over Kafka, with OWASP Dependency-Track as the detection engine.",
-          "Automated prioritization (CVSS, EPSS, KEV) and the generation of CSAF 2.0 advisories, replacing a manual drafting process."
+          "Automated prioritization (CVSS, EPSS, KEV) and the generation of CSAF 2.0 advisories, which used to be written by hand."
         ]
       },
       {
