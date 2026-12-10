@@ -46,7 +46,7 @@
             return;
         }
         // Looked up here, as this script runs before the sections below the navbar are parsed
-        const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href')));
+        const sections = sectionLinks.map(link => document.getElementById(link.dataset.target));
         let current = -1;
         sections.forEach((section, i) => {
             if (section && section.getBoundingClientRect().top <= window.innerHeight / 3) {
@@ -86,14 +86,13 @@
         requestUpdate();
     }
 
-    // Scroll to the section without adding #section to the URL, from the navbar or the footer
-    // (looked up once the footer is parsed)
-    function scrollToSection(e) {
-        const href = this.getAttribute('href');
-        const target = document.querySelector(href);
+    // The section links of the navbar and the footer (looked up once the footer is parsed) are buttons:
+    // they scroll to their section, and no #section shows on hover or lands in the URL
+    function scrollToSection() {
+        const id = this.dataset.target;
+        const target = document.getElementById(id);
         if (target) {
-            e.preventDefault();
-            clickedIndex = sectionLinks.findIndex(link => link.getAttribute('href') === href);
+            clickedIndex = sectionLinks.findIndex(link => link.dataset.target === id);
             highlight(clickedIndex);
             clickScrolling = true;
             endClickScrollLater();

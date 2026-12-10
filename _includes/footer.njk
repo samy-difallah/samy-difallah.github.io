@@ -11,7 +11,8 @@
             <h2 id="footer-links-title" class="text-xs uppercase tracking-widest mb-3">{{ translations[lang].footer_links }}</h2>
             <ul class="space-y-2">
                 {% for section in ["experience", "projects", "skills"] %}
-                <li><a href="#{{ section }}" class="footer-section-link hover:text-white transition-colors duration-300">{{ translations[lang]["nav_" + section] }}</a></li>
+                {# Buttons like the navbar's section links: no URL on hover, js/navbar.js scrolls #}
+                <li><button type="button" data-target="{{ section }}" class="footer-section-link cursor-pointer hover:text-white transition-colors duration-300">{{ translations[lang]["nav_" + section] }}</button></li>
                 {% endfor %}
                 <li><a href="/{{ lang }}/blog/" target="_blank" rel="noopener" class="hover:text-white transition-colors duration-300">Blog</a></li>
                 <li><a href="/{{ lang }}/blog/feed.xml" type="application/rss+xml" aria-label="{{ translations[lang].blog_feed }}" class="inline-flex items-center gap-2 hover:text-white transition-colors duration-300">{% icon "rss" %}RSS</a></li>
