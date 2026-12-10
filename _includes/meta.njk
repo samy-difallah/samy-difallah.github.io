@@ -15,7 +15,9 @@
     {% if page.url.startsWith("/" + lang + "/blog/") %}
     <link rel="alternate" type="application/rss+xml" title="Blog | Samy Difallah" href="/{{ lang }}/blog/feed.xml">
     {% endif %}
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
     <meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
     <meta property="og:title" content="{{ title or translations[lang].title }}">

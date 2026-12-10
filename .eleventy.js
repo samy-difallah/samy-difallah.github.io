@@ -16,6 +16,8 @@ module.exports = function(eleventyConfig) {
     eleventyConfig.ignores.add("googleca52e9b12bfefd25.html");
     // Public PGP key for encrypted security reports, linked from security.txt (Encryption:)
     eleventyConfig.addPassthroughCopy("pgp-key.txt");
+    // Favicon for browsers and tools that request /favicon.ico directly
+    eleventyConfig.addPassthroughCopy("favicon.ico");
 
     eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());
 
