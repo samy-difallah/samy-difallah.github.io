@@ -86,7 +86,7 @@
         requestUpdate();
     }
 
-    // The section links of the navbar and the footer (looked up once the footer is parsed) are buttons:
+    // The section links of the navbar are buttons:
     // they scroll to their section, and no #section shows on hover or lands in the URL
     function scrollToSection() {
         const id = this.dataset.target;
@@ -101,9 +101,6 @@
     }
 
     sectionLinks.forEach(link => link.addEventListener('click', scrollToSection));
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.footer-section-link').forEach(link => link.addEventListener('click', scrollToSection));
-    });
 
     window.addEventListener('scroll', () => {
         if (clickScrolling) {
