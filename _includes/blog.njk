@@ -4,11 +4,7 @@
 <main id="main" class="px-4 sm:px-8 pt-28 pb-24">
     <div class="max-w-6xl mx-auto">
         <header class="pb-10 mb-10 border-b border-zinc-800">
-            {# The RSS feed link sits at the right of the title, styled like the CV button of the portfolio #}
-            <div class="flex items-center justify-between gap-4">
-                <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-stone-100">Blog</h1>
-                <a href="/{{ lang }}/blog/feed.xml" type="application/rss+xml" aria-label="{{ translations[lang].blog_feed }}" title="{{ translations[lang].blog_feed }}" class="inline-flex items-center gap-2 rounded-lg bg-stone-800/50 border border-stone-700/50 hover:border-stone-600/50 px-3 py-2 text-sm font-medium text-stone-300 hover:text-white transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">{% icon "rss" %} RSS</a>
-            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-stone-100">Blog</h1>
             <p class="mt-6 text-lg text-stone-300 leading-relaxed">{{ translations[lang].blog_intro }}</p>
         </header>
         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
