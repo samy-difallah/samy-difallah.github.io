@@ -6,7 +6,17 @@ layout: base.njk
 
 <main id="main" class="px-4 sm:px-8 pt-28 pb-24">
     <article class="relative max-w-prose mx-auto">
-        <a href="/{{ lang }}/blog/" aria-label="{{ translations[lang].blog_back }}" title="{{ translations[lang].blog_back }}" class="inline-flex items-center justify-center size-9 mb-8 rounded-lg bg-stone-800/50 border border-stone-700/50 hover:border-stone-600/50 text-stone-300 hover:text-white transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">{% icon "arrow-left" %}</a>
+        {# Breadcrumb: Blog > article, each a link to its page; the name in the navbar already leads home.
+           On one line: a long title ends with an ellipsis, since it is shown in full just below #}
+        <nav aria-label="{{ translations[lang].breadcrumb }}" class="mb-8 text-sm">
+            <ol class="flex items-center gap-2 text-stone-400">
+                <li class="shrink-0"><a href="/{{ lang }}/blog/" class="hover:text-white transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Blog</a></li>
+                <li class="flex min-w-0 items-center gap-2">
+                    {% icon "chevron-down", "shrink-0 -rotate-90 text-xs text-stone-500" %}
+                    <a href="{{ page.url }}" aria-current="page" class="truncate text-stone-300 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">{{ title }}</a>
+                </li>
+            </ol>
+        </nav>
         <header class="mb-12">
             <h1 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight text-stone-100">{{ title }}</h1>
             <p class="mt-6 text-sm text-stone-400">
@@ -27,7 +37,8 @@ layout: base.njk
                 <p id="toc-title" class="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-400">{{ translations[lang].toc_title }}</p>
                 <ul class="space-y-2 border-l border-stone-800 text-sm">
                     {% for heading in headings %}
-                    <li><a href="#{{ heading.id }}" class="toc-link block -ml-px border-l border-transparent aria-[current=location]:border-accent aria-[current=location]:text-white {{ 'pl-7' if heading.level == 3 else 'pl-4' }} text-stone-400 hover:text-stone-100 hover:border-stone-500 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">{{ heading.text | safe }}</a></li>
+                    {# Buttons rather than #id links, so no URL shows on hover and none is added on click: js/toc.js scrolls #}
+                    <li><button type="button" data-target="{{ heading.id }}" class="toc-link block w-full text-left cursor-pointer -ml-px border-l border-transparent aria-[current=location]:border-accent aria-[current=location]:text-white {{ 'pl-7' if heading.level == 3 else 'pl-4' }} text-stone-400 hover:text-stone-100 hover:border-stone-500 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">{{ heading.text | safe }}</button></li>
                     {% endfor %}
                 </ul>
             </nav>

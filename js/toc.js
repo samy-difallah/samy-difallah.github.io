@@ -6,7 +6,7 @@
     if (!links.length) {
         return;
     }
-    const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    const headings = links.map(link => document.getElementById(link.dataset.target));
     let ticking = false;
     // Index of the link clicked, kept highlighted while the page scrolls to its section,
     // so the links in between don't light up one after the other, and afterwards until
@@ -64,11 +64,16 @@
         requestUpdate();
     }
 
+    // The links are buttons: they scroll to their section, and no #section shows on hover or lands in the URL
     links.forEach((link, i) => link.addEventListener('click', () => {
+        if (!headings[i]) {
+            return;
+        }
         clickedIndex = i;
         highlight(i);
         clickScrolling = true;
         endClickScrollLater();
+        headings[i].scrollIntoView();
     }));
 
     window.addEventListener('scroll', () => {
