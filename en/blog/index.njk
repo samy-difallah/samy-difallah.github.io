@@ -3,7 +3,7 @@ layout: base.njk
 article: false
 title: "Blog · Field notes"
 eleventyComputed:
-  description: "{{ translations.en.blog_intro }}"
+  description: "{{ translations.en.blog_intro | safe }}"
 ---
 
 {% include "blog.njk" %}

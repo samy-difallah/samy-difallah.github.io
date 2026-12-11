@@ -3,7 +3,7 @@ layout: base.njk
 article: false
 title: "Blog · Notes de terrain"
 eleventyComputed:
-  description: "{{ translations.fr.blog_intro }}"
+  description: "{{ translations.fr.blog_intro | safe }}"
 ---
 
 {% include "blog.njk" %}
