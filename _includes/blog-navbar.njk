@@ -1,9 +1,10 @@
 {# Navbar of the blog, a space of its own: only the name, back to the portfolio, and the language switcher.
-   The name sits where it does in the portfolio's navbar #}
+   It shares the blog's max-w-6xl container (blog page, footer), so the name lines up with the content's left edge
+   and the switcher with its right edge, on every blog page #}
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:rounded-lg focus:bg-zinc-900 focus:border focus:border-stone-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">{{ translations[lang].skip_link }}</a>
 
 <nav aria-label="Blog" class="fixed top-0 left-0 right-0 px-4 sm:px-8 backdrop-blur-md shadow-xs z-50">
-    <div class="px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto">
         <div class="flex justify-between items-center h-16">
             <div class="text-2xl text-stone-100">
                 <a href="/{{ lang }}/" class="font-bold hover:opacity-80">Samy Difallah</a>
