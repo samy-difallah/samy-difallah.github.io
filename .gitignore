@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# 11ty build output
+_site/
+
+# Lighthouse CI reports
+.lighthouseci/
+
+# OS files
+.DS_Store
+Thumbs.db
