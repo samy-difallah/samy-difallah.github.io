@@ -1,0 +1,25 @@
+---
+layout: base.njk
+lang: en
+permalink: 404.html
+noindex: true
+standalone: true
+eleventyComputed:
+  title: "{{ translations.en.not_found_title }} · Samy Difallah"
+---
+{#- GitHub Pages serves this single page for every missing URL, so the language is picked in the browser (js/404.js).
+    It has no navbar or footer: their links and text would stay in English on the French version #}
+<main id="main" class="not-found">
+    {%- for language in ["en", "fr"] %}
+    {%- set t = translations[language] %}
+    <div data-lang="{{ language }}" lang="{{ language }}" data-title="{{ t.not_found_title }} · Samy Difallah"{% if language != "en" %} hidden{% endif %}>
+        <p class="not-found-name">Samy Difallah</p>
+        <h1>404</h1>
+        <p class="not-found-title">{{ t.not_found_title }}</p>
+        <p class="not-found-message">{{ t.not_found_message }}</p>
+        <a href="/{{ language }}/" class="button">{{ t.not_found_back }}</a>
+    </div>
+    {%- endfor %}
+</main>
+
+<script src="/js/404.js"></script>
