@@ -1,0 +1,18 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Every indexable page: the portfolio, the blog pages and the articles in both languages.
+    Left out: the root page (it only redirects to /en/ or /fr/), noindex pages (404) and
+    files that are not pages (stylesheet). No lastmod: articles keep their publication date
+    when edited, so it would not say when a page last changed. -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all | sort(false, false, "url") %}
+{%- if item.url and item.url != "/" and item.url.endsWith("/") and not item.data.noindex %}
+    <url>
+        <loc>{{ site.url }}{{ item.url }}</loc>
+    </url>
+{%- endif %}
+{%- endfor %}
+</urlset>
