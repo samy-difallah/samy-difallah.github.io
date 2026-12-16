@@ -13,6 +13,10 @@
     <link href="/css/styles.css?v={{ buildTime }}" rel="stylesheet">
 </head>
 <body>
+{% include "navbar.njk" %}
+
 {{ content | safe }}
+
+{% include "footer.njk" %}
 </body>
 </html>

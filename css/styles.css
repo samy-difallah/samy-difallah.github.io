@@ -8,6 +8,8 @@
     --color-bg: #09090b;
     --color-text: #f5f5f4;
     --color-muted: #a8a29e;
+    --color-surface: #27272a;
+    --page-width: 64rem;
     --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -28,14 +30,18 @@ html {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
 }
 
 /* Temporary page shown at /en/ and /fr/ while the site is rebuilt */
 .placeholder {
-    max-width: 40rem;
+    width: 100%;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 6rem 1.5rem;
+    padding: 4rem 1.5rem;
 }
 
 .placeholder h1 {
@@ -48,4 +54,159 @@ body {
 .placeholder .tagline {
     margin-top: 0.5rem;
     color: var(--color-muted);
+}
+
+/* The footer stays at the bottom of the window, even on short pages */
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.icon {
+    flex-shrink: 0;
+}
+
+/* Hidden until a keyboard user reaches it with Tab */
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 20;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* Navbar: stays at the top, blurring the page that scrolls under it */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(9 9 11 / 80%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar-inner,
+.footer-inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem;
+}
+
+.navbar-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lang-switcher {
+    display: flex;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.lang-switcher a {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.lang-switcher a:hover,
+.lang-switcher a[aria-current="page"] {
+    color: var(--color-text);
+}
+
+.lang-switcher a[aria-current="page"] {
+    background: var(--color-surface);
+}
+
+/* Footer: name and place, the site's links, then the social links; stacked on phones */
+.footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--color-surface);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.footer-inner {
+    display: grid;
+    gap: 2rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+    .footer-inner {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.footer p,
+.footer ul {
+    margin: 0 0 0.5rem;
+}
+
+.footer ul {
+    padding: 0;
+    list-style: none;
+}
+
+.footer li + li {
+    margin-top: 0.5rem;
+}
+
+.footer h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.footer-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.footer a {
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: var(--color-text);
+}
+
+.footer-icon-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }

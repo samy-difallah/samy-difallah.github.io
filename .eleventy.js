@@ -1,3 +1,5 @@
+const icons = require("./_data/icons.js");
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("css");
@@ -12,6 +14,20 @@ module.exports = function (eleventyConfig) {
   // Appended to the stylesheet URL so each deploy gets a new URL: browsers and the
   // GitHub Pages cache (10 min) then never serve the old CSS with the new HTML
   eleventyConfig.addGlobalData("buildTime", () => Date.now());
+
+  // Shown in the footer's copyright line
+  eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());
+
+  // Inline SVG icon, sized like a Font Awesome glyph: 1em tall, colored by currentColor
+  eleventyConfig.addShortcode("icon", function (name) {
+    const icon = icons[name];
+    if (!icon) {
+      throw new Error(`Unknown icon: ${name}`);
+    }
+    const height = icon.height || 512;
+    const width = +(icon.width / height).toFixed(4);
+    return `<svg class="icon" viewBox="0 0 ${icon.width} ${height}" width="${width}em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="${icon.path}"/></svg>`;
+  });
 
   // The same page in the other language: "/en/blog/sbom/" -> "/fr/blog/sbom/".
   // The root "/" maps to "/en/" and "/fr/"
