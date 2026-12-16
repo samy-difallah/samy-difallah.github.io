@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or translations[lang].title }}</title>
+    {%- if noindex %}
+    <meta name="robots" content="noindex">
+    {%- else %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {%- endif %}
+{%- include "meta.njk" %}
+    <link href="/css/styles.css?v={{ buildTime }}" rel="stylesheet">
+</head>
+<body>
+{{ content | safe }}
+</body>
+</html>

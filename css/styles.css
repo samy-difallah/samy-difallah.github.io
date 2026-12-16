@@ -1,0 +1,51 @@
+/*
+ * Site styles, written by hand. Colors and fonts are set once here, as custom
+ * properties, so later pages share them.
+ */
+
+:root {
+    color-scheme: dark;
+    --color-bg: #09090b;
+    --color-text: #f5f5f4;
+    --color-muted: #a8a29e;
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    /* Also keeps the root redirect page dark, so it doesn't flash white before the redirect */
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+/* Temporary page shown at /en/ and /fr/ while the site is rebuilt */
+.placeholder {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+}
+
+.placeholder h1 {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.placeholder .tagline {
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+}
