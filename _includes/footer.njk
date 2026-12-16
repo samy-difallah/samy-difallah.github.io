@@ -1,0 +1,24 @@
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <p class="footer-name">Samy Difallah</p>
+            <p class="footer-icon-line">{% icon "location-dot" %}{{ translations[lang].location }}</p>
+            <p>© {{ currentYear }} · {{ translations[lang].footer_rights }}</p>
+        </div>
+        <nav aria-labelledby="footer-links-title">
+            <h2 id="footer-links-title">{{ translations[lang].footer_links }}</h2>
+            <ul>
+                <li><a href="/{{ lang }}/">{{ translations[lang].footer_home }}</a></li>
+            </ul>
+        </nav>
+        <div>
+            <h2>{{ translations[lang].footer_social }}</h2>
+            <ul>
+                <li><a href="https://github.com/samy-difallah" target="_blank" rel="noopener noreferrer" class="footer-icon-line">{% icon "github" %}GitHub</a></li>
+                <li><a href="{{ translations[lang].rootme_url }}" target="_blank" rel="noopener noreferrer" class="footer-icon-line">{% icon "rootme" %}Root-Me</a></li>
+                <li><a href="https://www.linkedin.com/in/samy-difallah/" target="_blank" rel="noopener noreferrer" class="footer-icon-line">{% icon "linkedin" %}LinkedIn</a></li>
+                <li><a href="mailto:samy-difallah@outlook.com" class="footer-icon-line">{% icon "envelope" %}samy-difallah@outlook.com</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>

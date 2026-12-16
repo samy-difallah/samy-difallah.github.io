@@ -1,0 +1,15 @@
+{#- First focusable element on the page: visible only once focused, it lets keyboard users jump past the navbar #}
+<a href="#main" class="skip-link">{{ translations[lang].skip_link }}</a>
+
+<header class="navbar">
+    <nav aria-label="{{ translations[lang].nav_label }}" class="navbar-inner">
+        <a href="/{{ lang }}/" class="navbar-name">Samy Difallah</a>
+        {#- Switches to the same page in the other language #}
+        <div role="group" aria-label="{{ translations[lang].language_switcher }}" class="lang-switcher">
+            <a href="{{ page.url | otherLangUrl('fr') }}" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français"{% if lang == 'fr' %} aria-current="page"{% endif %}>FR</a>
+            <a href="{{ page.url | otherLangUrl('en') }}" data-lang="en" hreflang="en" lang="en" aria-label="English"{% if lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+        </div>
+    </nav>
+</header>
+
+<script src="/js/navbar.js"></script>

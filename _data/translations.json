@@ -4,6 +4,15 @@
     "tagline": "PSIRT engineer",
     "hero_line": "PSIRT engineer · Grenoble, France",
     "description": "PSIRT engineer in Grenoble. I handle product vulnerabilities from detection to the security advisory, and build tools to automate that work.",
+    "location": "Grenoble, France",
+    "rootme_url": "https://www.root-me.org/royalewithcheese?lang=en",
+    "skip_link": "Skip to content",
+    "nav_label": "Main",
+    "language_switcher": "Language",
+    "footer_rights": "All rights reserved",
+    "footer_links": "Links",
+    "footer_home": "Home",
+    "footer_social": "Social",
     "rebuilding": "The site is being rebuilt."
   },
   "fr": {
@@ -11,6 +20,15 @@
     "tagline": "Ingénieur PSIRT",
     "hero_line": "Ingénieur PSIRT · Grenoble",
     "description": "Ingénieur PSIRT à Grenoble. Je m'occupe des vulnérabilités des produits, de leur détection jusqu'au bulletin de sécurité, et je développe des outils pour en automatiser le traitement.",
+    "location": "Grenoble, France",
+    "rootme_url": "https://www.root-me.org/royalewithcheese?lang=fr",
+    "skip_link": "Aller au contenu",
+    "nav_label": "Principal",
+    "language_switcher": "Langue",
+    "footer_rights": "Tous droits réservés",
+    "footer_links": "Liens",
+    "footer_home": "Accueil",
+    "footer_social": "Réseaux",
     "rebuilding": "Le site est en cours de reconstruction."
   }
 }
