@@ -10,6 +10,8 @@ module.exports = function (eleventyConfig) {
   // (which would also output googleca52e9b12bfefd25/index.html)
   eleventyConfig.addPassthroughCopy("googleca52e9b12bfefd25.html");
   eleventyConfig.ignores.add("googleca52e9b12bfefd25.html");
+  // Public PGP key for encrypted security reports, linked from security.txt (Encryption:)
+  eleventyConfig.addPassthroughCopy("pgp-key.txt");
 
   // Appended to the stylesheet URL so each deploy gets a new URL: browsers and the
   // GitHub Pages cache (10 min) then never serve the old CSS with the new HTML
@@ -17,6 +19,15 @@ module.exports = function (eleventyConfig) {
 
   // Shown in the footer's copyright line
   eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());
+
+  // security.txt must say when it stops being valid (RFC 9116 advises less than a year
+  // ahead); counting from the build date renews it with each deploy
+  eleventyConfig.addGlobalData("securityTxtExpires", () => {
+    const expires = new Date();
+    expires.setUTCDate(expires.getUTCDate() + 360);
+    expires.setUTCHours(0, 0, 0, 0);
+    return expires.toISOString().replace(".000Z", "Z");
+  });
 
   // Inline SVG icon, sized like a Font Awesome glyph: 1em tall, colored by currentColor
   eleventyConfig.addShortcode("icon", function (name) {
