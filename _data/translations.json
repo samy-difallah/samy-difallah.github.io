@@ -13,6 +13,9 @@
     "footer_links": "Links",
     "footer_home": "Home",
     "footer_social": "Social",
+    "not_found_title": "Page not found",
+    "not_found_message": "This page doesn't exist, or it has moved.",
+    "not_found_back": "Back to the homepage",
     "rebuilding": "The site is being rebuilt."
   },
   "fr": {
@@ -29,6 +32,9 @@
     "footer_links": "Liens",
     "footer_home": "Accueil",
     "footer_social": "Réseaux",
+    "not_found_title": "Page introuvable",
+    "not_found_message": "Cette page n'existe pas ou a changé d'adresse.",
+    "not_found_back": "Retour à l'accueil",
     "rebuilding": "Le site est en cours de reconstruction."
   }
 }

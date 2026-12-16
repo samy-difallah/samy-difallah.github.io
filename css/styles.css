@@ -210,3 +210,56 @@ a {
     align-items: center;
     gap: 0.5rem;
 }
+
+.button {
+    display: inline-block;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid #3f3f46;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.button:hover {
+    border-color: var(--color-muted);
+}
+
+/* 404: one centered block, with no navbar or footer */
+.not-found {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.not-found h1 {
+    margin: 0 0 1.5rem;
+    font-size: 5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.not-found-name {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.not-found-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.not-found-message {
+    max-width: 28rem;
+    margin: 1rem 0 2.5rem;
+    color: var(--color-muted);
+}
