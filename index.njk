@@ -1,18 +1,23 @@
 ---
+lang: en
 permalink: index.html
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samy Difallah</title>
-  <meta name="description" content="Samy Difallah, PSIRT engineer in Grenoble, France. The site is being rebuilt.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ translations.en.title }}</title>
+{%- include "meta.njk" %}
+    <script src="/js/redirect.js"></script>
+    <link href="/css/styles.css?v={{ buildTime }}" rel="stylesheet">
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=/en/">
+    </noscript>
 </head>
 <body>
-  <main>
-    <h1>Samy Difallah</h1>
-    <p>Site being rebuilt.</p>
-  </main>
+    <noscript>
+        <p><a href="/en/" hreflang="en">English</a> · <a href="/fr/" hreflang="fr">Français</a></p>
+    </noscript>
 </body>
 </html>

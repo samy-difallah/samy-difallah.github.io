@@ -1,0 +1,16 @@
+{
+  "en": {
+    "title": "PSIRT engineer · Samy Difallah",
+    "tagline": "PSIRT engineer",
+    "hero_line": "PSIRT engineer · Grenoble, France",
+    "description": "PSIRT engineer in Grenoble. I handle product vulnerabilities from detection to the security advisory, and build tools to automate that work.",
+    "rebuilding": "The site is being rebuilt."
+  },
+  "fr": {
+    "title": "Ingénieur PSIRT · Samy Difallah",
+    "tagline": "Ingénieur PSIRT",
+    "hero_line": "Ingénieur PSIRT · Grenoble",
+    "description": "Ingénieur PSIRT à Grenoble. Je m'occupe des vulnérabilités des produits, de leur détection jusqu'au bulletin de sécurité, et je développe des outils pour en automatiser le traitement.",
+    "rebuilding": "Le site est en cours de reconstruction."
+  }
+}
