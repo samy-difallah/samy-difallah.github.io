@@ -3,6 +3,8 @@
     "title": "PSIRT engineer · Samy Difallah",
     "tagline": "PSIRT engineer",
     "hero_line": "PSIRT engineer · Grenoble, France",
+    "hero_pitch": "I handle vulnerabilities in the products a company ships, from detection to the security advisory, and I build tools to automate that work.",
+    "email": "Email",
     "description": "PSIRT engineer in Grenoble. I handle product vulnerabilities from detection to the security advisory, and build tools to automate that work.",
     "location": "Grenoble, France",
     "rootme_url": "https://www.root-me.org/royalewithcheese?lang=en",
@@ -15,13 +17,14 @@
     "footer_social": "Social",
     "not_found_title": "Page not found",
     "not_found_message": "This page doesn't exist, or it has moved.",
-    "not_found_back": "Back to the homepage",
-    "rebuilding": "The site is being rebuilt."
+    "not_found_back": "Back to the homepage"
   },
   "fr": {
     "title": "Ingénieur PSIRT · Samy Difallah",
     "tagline": "Ingénieur PSIRT",
     "hero_line": "Ingénieur PSIRT · Grenoble",
+    "hero_pitch": "Je m'occupe des vulnérabilités des produits, de leur détection jusqu'au bulletin de sécurité, et je développe des outils pour en automatiser le traitement.",
+    "email": "E-mail",
     "description": "Ingénieur PSIRT à Grenoble. Je m'occupe des vulnérabilités des produits, de leur détection jusqu'au bulletin de sécurité, et je développe des outils pour en automatiser le traitement.",
     "location": "Grenoble, France",
     "rootme_url": "https://www.root-me.org/royalewithcheese?lang=fr",
@@ -34,7 +37,6 @@
     "footer_social": "Réseaux",
     "not_found_title": "Page introuvable",
     "not_found_message": "Cette page n'existe pas ou a changé d'adresse.",
-    "not_found_back": "Retour à l'accueil",
-    "rebuilding": "Le site est en cours de reconstruction."
+    "not_found_back": "Retour à l'accueil"
   }
 }

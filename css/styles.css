@@ -140,15 +140,20 @@ a {
     transform: none;
 }
 
-/* Temporary page shown at /en/ and /fr/ while the site is rebuilt */
-.placeholder {
+/* Homepage: its sections share the page width and side margins of the navbar */
+.home {
     width: 100%;
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: 6.5rem 1.5rem 5rem;
+    padding: 0 1.5rem;
 }
 
-.placeholder h1 {
+/* Hero: left-aligned, the name as the main title, the pitch across the full page width */
+.hero {
+    padding: 6.5rem 0 5rem;
+}
+
+.hero h1 {
     margin: 0;
     font-size: clamp(3.25rem, 9vw, 7.25rem);
     font-weight: 800;
@@ -156,17 +161,47 @@ a {
     letter-spacing: -0.045em;
 }
 
-.placeholder .tagline {
+.hero-line {
     margin: 1.5rem 0 0.75rem;
     font-size: 1.25rem;
     font-weight: 600;
 }
 
-.placeholder p:last-child {
+.hero-pitch {
     margin: 0;
     font-size: 1.25rem;
     line-height: 1.5;
     color: var(--color-muted);
+}
+
+/* One line of text links, separated by middle dots */
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The dot follows each link but the last, so a wrapped line never starts with one */
+.hero-links li:not(:last-child)::after {
+    padding: 0 0.6em;
+    color: var(--color-muted);
+    content: "·";
+    /* Screen readers skip the dot where the alternative text syntax is supported */
+    content: "·" / "";
+}
+
+/* Phones: less space above the name, and a smaller line so "Grenoble, France" stays together */
+@media (max-width: 30rem) {
+    .hero {
+        padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-line,
+    .hero-pitch {
+        font-size: 1.125rem;
+    }
 }
 
 /* Navbar: stays at the top, blurring the page that scrolls under it */
