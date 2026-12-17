@@ -1,0 +1,46 @@
+{#- Work history. Each role is a native disclosure that opens on click, without JavaScript:
+    title, company, dates, place and one sentence show, the details open below. Only the
+    current role shows at first, the earlier ones sit behind a toggle #}
+{%- macro job(item) %}
+        <li>
+            <details class="job">
+                <summary>
+                    <h3>{{ item.title }}</h3>
+                    <span class="job-meta">
+                        <span>{{ item.company }}</span>
+                        <span>{{ item.period }}</span>
+                        <span>{{ item.location }}</span>
+                    </span>
+                    <span class="job-intro">{{ item.intro }}</span>
+                </summary>
+                <ul class="job-details">
+                    {%- for detail in item.details %}
+                    <li>{{ detail }}</li>
+                    {%- endfor %}
+                </ul>
+            </details>
+        </li>
+{%- endmacro %}
+{%- set t = translations[lang] %}
+<section class="section" aria-labelledby="experience">
+    <div class="section-head">
+        <h2 id="experience">{{ t.experience_title }}</h2>
+        <p class="section-subtitle">{{ t.experience_subtitle }}</p>
+    </div>
+    <div class="jobs">
+        <ol class="job-list">
+            {{- job(t.jobs[0]) }}
+        </ol>
+        <details class="more-jobs">
+            <summary>
+                <span class="more-jobs-closed">{{ t.experience_more }}</span>
+                <span class="more-jobs-open">{{ t.experience_less }}</span>
+            </summary>
+            <ol class="job-list" start="2">
+                {%- for item in t.jobs.slice(1) %}
+                {{- job(item) }}
+                {%- endfor %}
+            </ol>
+        </details>
+    </div>
+</section>

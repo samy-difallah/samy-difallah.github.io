@@ -38,6 +38,51 @@
         ]
       }
     ],
+    "experience_title": "Experience",
+    "experience_subtitle": "About four years in industrial and product security.",
+    "experience_more": "+2 more experiences · 2 yrs 7 mos",
+    "experience_less": "Show less",
+    "jobs": [
+      {
+        "title": "PSIRT Engineer",
+        "company": "Bull",
+        "period": "July 2025 – Present",
+        "location": "Échirolles",
+        "intro": "Redesigning Bull's monolithic product vulnerability management platform, which covers more than 70 products, into a modular one built for Cyber Resilience Act compliance.",
+        "details": [
+          "Built a working proof of concept that automates the whole chain, from detection to the customer security advisory.",
+          "Designed an event-driven architecture of 15 to 20 containerized Python microservices communicating over Kafka, integrated with the Dependency-Track REST API and its notifications.",
+          "Set up vulnerability detection on the products' CycloneDX SBOMs with Dependency-Track, fed by NVD, OSV, RHSA and GHSA.",
+          "Automated prioritization by severity and exploitability with CVSS, EPSS and KEV, and generated the CSAF 2.0 customer advisories, which replaced manual drafting.",
+          "Deployed the services on a Kubernetes development cluster with Helm charts that follow Bull's Software Factory standards, with strict network isolation between services through NetworkPolicies."
+        ]
+      },
+      {
+        "title": "Software & Cybersecurity Engineer",
+        "company": "Framatome",
+        "period": "October 2024 – April 2025",
+        "location": "Meylan",
+        "intro": "Testing and securing the Python application a nuclear instrumentation and control team uses to design electrical cabinets.",
+        "details": [
+          "Specified unit, integration and security tests from the software requirements specification.",
+          "Wrote more than 100 pytest tests and SQLAlchemy database integrity tests, raising requirements and code coverage from about 10% to 100%.",
+          "Set up static code analysis with ruff, mypy and bandit."
+        ]
+      },
+      {
+        "title": "Cybersecurity Engineer Apprentice",
+        "company": "EDF",
+        "period": "September 2022 – August 2024",
+        "location": "Saint-Martin-le-Vinoux",
+        "intro": "Automating the Linux security audits of the industrial IT department at EDF's Hydraulic Engineering Center, which runs 3 datacenters, 4,500 servers and 90 applications that critical infrastructure depends on.",
+        "details": [
+          "Designed an audit tool that turns the CIS Benchmarks into automated checks aligned with EDF's security policies.",
+          "Built it on Ansible roles running Lynis and Bash tests, with Python plugins for dynamic inventory, secrets and SSH keys.",
+          "Added a CLI and a GitLab CI pipeline, with audits running in parallel across servers.",
+          "Delivered it for more than 100 servers, where it replaced manual audits."
+        ]
+      }
+    ],
     "description": "PSIRT engineer in Grenoble. I handle product vulnerabilities from detection to the security advisory, and build tools to automate that work.",
     "location": "Grenoble, France",
     "rootme_url": "https://www.root-me.org/royalewithcheese?lang=en",
@@ -88,6 +133,51 @@
           "CycloneDX",
           "CSAF",
           "VEX"
+        ]
+      }
+    ],
+    "experience_title": "Parcours",
+    "experience_subtitle": "Environ quatre ans en sécurité industrielle et produit.",
+    "experience_more": "+2 autres expériences · 2 ans 7 mois",
+    "experience_less": "Masquer",
+    "jobs": [
+      {
+        "title": "Ingénieur PSIRT",
+        "company": "Bull",
+        "period": "Juillet 2025 – Aujourd'hui",
+        "location": "Échirolles",
+        "intro": "Refonte de la plateforme monolithique de gestion des vulnérabilités du PSIRT de Bull, qui couvre plus de 70 produits, en une plateforme modulaire conforme au Cyber Resilience Act.",
+        "details": [
+          "PoC fonctionnel qui automatise toute la chaîne, de la détection jusqu'au bulletin de sécurité client.",
+          "Conception d'une architecture événementielle de 15 à 20 microservices Python conteneurisés qui communiquent via Kafka, intégrés à l'API REST et aux notifications de Dependency-Track.",
+          "Détection des vulnérabilités dans les SBOM CycloneDX des produits avec Dependency-Track, alimenté par NVD, OSV, RHSA et GHSA.",
+          "Priorisation automatique selon la sévérité et l'exploitabilité avec CVSS, EPSS et KEV, et génération des bulletins clients au format CSAF 2.0, à la place de la rédaction manuelle.",
+          "Déploiement sur un cluster Kubernetes de développement, avec des charts Helm conformes aux standards de la Software Factory de Bull, et un cloisonnement réseau strict entre services grâce aux NetworkPolicies."
+        ]
+      },
+      {
+        "title": "Ingénieur logiciel et cybersécurité",
+        "company": "Framatome",
+        "period": "Octobre 2024 – Avril 2025",
+        "location": "Meylan",
+        "intro": "Tests et sécurité de l'application Python qui sert à concevoir les armoires électriques, dans une équipe de contrôle-commande nucléaire.",
+        "details": [
+          "Spécification des tests unitaires, d'intégration et de sécurité à partir du SRS.",
+          "Plus de 100 tests pytest et des tests d'intégrité de la base avec SQLAlchemy : couverture du SRS et du code portée d'environ 10 % à 100 %.",
+          "Mise en place de l'analyse statique du code avec ruff, mypy et bandit."
+        ]
+      },
+      {
+        "title": "Alternant ingénieur cybersécurité",
+        "company": "EDF",
+        "period": "Septembre 2022 – Août 2024",
+        "location": "Saint-Martin-le-Vinoux",
+        "intro": "Automatisation des audits de sécurité Linux du service d'informatique industrielle du Centre d'Ingénierie Hydraulique d'EDF, qui exploite 3 datacenters, 4 500 serveurs et 90 applications dont dépendent des infrastructures critiques.",
+        "details": [
+          "Conception d'un outil d'audit qui transpose les CIS Benchmarks en contrôles automatisés, conformes aux politiques de sécurité d'EDF.",
+          "Rôles Ansible qui exécutent Lynis et des tests Bash, complétés par des plugins Python pour l'inventaire dynamique, les secrets et les clés SSH.",
+          "Une CLI et un pipeline GitLab CI, avec des audits exécutés en parallèle sur les serveurs.",
+          "Livraison sur plus de 100 serveurs, en remplacement des audits manuels."
         ]
       }
     ],
