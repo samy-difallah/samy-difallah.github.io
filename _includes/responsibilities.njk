@@ -1,0 +1,19 @@
+{#- What the job covers: three areas, each with one sentence and the tools that matter for it #}
+<section class="section" aria-labelledby="responsibilities">
+    <div class="section-head">
+        <h2 id="responsibilities">{{ translations[lang].responsibilities_title }}</h2>
+    </div>
+    <ul class="resp-list">
+        {%- for item in translations[lang].responsibilities %}
+        <li>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+            <ul class="tools">
+                {%- for tool in item.tools %}
+                <li>{{ tool }}</li>
+                {%- endfor %}
+            </ul>
+        </li>
+        {%- endfor %}
+    </ul>
+</section>
