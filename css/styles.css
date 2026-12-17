@@ -174,17 +174,23 @@ a {
     color: var(--color-muted);
 }
 
-/* One line of text links, separated by middle dots */
-.hero-links {
+/* A line of short items separated by middle dots: the hero links and the tool lines */
+.hero-links,
+.tools {
     display: flex;
     flex-wrap: wrap;
-    margin: 2rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
+.hero-links {
+    margin-top: 2rem;
+}
+
 /* The dot follows each link but the last, so a wrapped line never starts with one */
-.hero-links li:not(:last-child)::after {
+.hero-links li:not(:last-child)::after,
+.tools li:not(:last-child)::after {
     padding: 0 0.6em;
     color: var(--color-muted);
     content: "·";
@@ -202,6 +208,73 @@ a {
     .hero-pitch {
         font-size: 1.125rem;
     }
+}
+
+/* Homepage sections: a thin rule above each one. On wide screens the heading sits in a left
+   gutter and stays in view while its section scrolls; on smaller screens it goes above */
+.section {
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--color-rule);
+}
+
+@media (min-width: 56rem) {
+    .section {
+        display: grid;
+        grid-template-columns: 15rem 1fr;
+        gap: 3rem;
+    }
+
+    .section-head {
+        position: sticky;
+        top: 6rem;
+        align-self: start;
+    }
+}
+
+.section-head {
+    margin-bottom: 2rem;
+}
+
+.section h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    /* Even lines in the narrow gutter, so no word sits alone on the last one */
+    text-wrap: balance;
+}
+
+.section h3 {
+    margin: 0;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Responsibilities: three short blocks, each ending with its tools in monospace */
+.resp-list {
+    display: grid;
+    gap: 2.25rem;
+    max-width: 42rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.resp-list p {
+    margin: 0.375rem 0 0;
+}
+
+.resp-list .tools {
+    margin-top: 0.75rem;
+}
+
+/* Tool lines, shared by the sections that list tools. A tool name never breaks across lines */
+.tools {
+    white-space: nowrap;
+    font: 500 0.875rem/1.5 var(--font-mono);
+    color: var(--color-tools);
 }
 
 /* Navbar: stays at the top, blurring the page that scrolls under it */
