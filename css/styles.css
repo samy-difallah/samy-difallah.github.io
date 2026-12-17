@@ -3,14 +3,55 @@
  * properties, so later pages share them.
  */
 
+/* Self-hosted fonts, Latin subset (French included), from Fontsource. Licenses next to the files */
+@font-face {
+    font-family: "Schibsted Grotesk";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Only for the tool lines: a single weight is enough */
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* Light by default: cool paper, dark ink and one deep green accent */
 :root {
-    color-scheme: dark;
-    --color-bg: #09090b;
-    --color-text: #f5f5f4;
-    --color-muted: #a8a29e;
-    --color-surface: #27272a;
-    --page-width: 64rem;
-    --font-sans: ui-sans-serif, system-ui, sans-serif;
+    color-scheme: light dark;
+    --color-bg: #f3f5f4;
+    --color-text: #14202a;
+    --color-muted: #566370;
+    --color-rule: #d3dadc;
+    --color-accent: #0e6b53;
+    --color-tools: var(--color-accent);
+    --color-navbar: rgb(243 245 244 / 88%);
+    --color-selection: #cde5dc;
+    --color-link-line: rgb(14 107 83 / 45%);
+    --page-width: 68rem;
+    --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Dark version, following the visitor's system setting: same layout, a slate night instead of
+   near black, and a lighter green so links stay easy to read */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #111a20;
+        --color-text: #e3e8e6;
+        --color-muted: #9aa8b1;
+        --color-rule: #25323a;
+        --color-accent: #6cc6a4;
+        --color-tools: #8ed3b7;
+        --color-navbar: rgb(17 26 32 / 85%);
+        --color-selection: #1f4a3d;
+        --color-link-line: rgb(108 198 164 / 45%);
+    }
 }
 
 *,
@@ -20,13 +61,20 @@
 }
 
 html {
-    /* Also keeps the root redirect page dark, so it doesn't flash white before the redirect */
+    /* Also colors the root redirect page, so it doesn't flash before the redirect */
     background-color: var(--color-bg);
     color: var(--color-text);
-    font-family: var(--font-sans);
-    line-height: 1.6;
+    font: 400 1.0625rem/1.6 var(--font-sans);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Links to a section stop below the sticky navbar */
+    scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
@@ -36,29 +84,13 @@ body {
     margin: 0;
 }
 
-/* Temporary page shown at /en/ and /fr/ while the site is rebuilt */
-.placeholder {
-    width: 100%;
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: 4rem 1.5rem;
-}
-
-.placeholder h1 {
-    margin: 0;
-    font-size: 2.25rem;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.placeholder .tagline {
-    margin-top: 0.5rem;
-    color: var(--color-muted);
-}
-
 /* The footer stays at the bottom of the window, even on short pages */
 main {
     flex: 1;
+}
+
+::selection {
+    background: var(--color-selection);
 }
 
 a {
@@ -66,13 +98,28 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-text);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
 }
 
 .icon {
     flex-shrink: 0;
+}
+
+/* Text links in the page: accent color, a thin underline that thickens on hover */
+.text-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration-color: var(--color-link-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
+}
+
+.text-link:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
 }
 
 /* Hidden until a keyboard user reaches it with Tab */
@@ -82,8 +129,8 @@ a {
     left: 1rem;
     z-index: 20;
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    background: var(--color-surface);
+    background: var(--color-text);
+    color: var(--color-bg);
     font-size: 0.875rem;
     text-decoration: none;
     transform: translateY(-200%);
@@ -93,14 +140,43 @@ a {
     transform: none;
 }
 
+/* Temporary page shown at /en/ and /fr/ while the site is rebuilt */
+.placeholder {
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 6.5rem 1.5rem 5rem;
+}
+
+.placeholder h1 {
+    margin: 0;
+    font-size: clamp(3.25rem, 9vw, 7.25rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+}
+
+.placeholder .tagline {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.placeholder p:last-child {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+}
+
 /* Navbar: stays at the top, blurring the page that scrolls under it */
 .navbar {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgb(9 9 11 / 80%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--color-navbar);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .navbar-inner,
@@ -118,21 +194,19 @@ a {
 }
 
 .navbar-name {
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
 }
 
 .lang-switcher {
     display: flex;
     gap: 0.25rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 0.9375rem;
 }
 
 .lang-switcher a {
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
+    padding: 0.125rem 0.375rem;
     color: var(--color-muted);
     text-decoration: none;
     transition: color 0.2s;
@@ -143,15 +217,16 @@ a {
     color: var(--color-text);
 }
 
+/* The current language is underlined in the accent color */
 .lang-switcher a[aria-current="page"] {
-    background: var(--color-surface);
+    box-shadow: inset 0 -2px var(--color-accent);
 }
 
 /* Footer: name and place, the site's links, then the social links; stacked on phones */
 .footer {
     margin-top: 4rem;
-    border-top: 1px solid var(--color-surface);
-    font-size: 0.875rem;
+    border-top: 1px solid var(--color-rule);
+    font-size: 0.9375rem;
     color: var(--color-muted);
 }
 
@@ -170,7 +245,7 @@ a {
 
 .footer p,
 .footer ul {
-    margin: 0 0 0.5rem;
+    margin: 0;
 }
 
 .footer ul {
@@ -178,21 +253,20 @@ a {
     list-style: none;
 }
 
-.footer li + li {
-    margin-top: 0.5rem;
+.footer li + li,
+.footer p + p {
+    margin-top: 0.375rem;
 }
 
 .footer h2 {
-    margin: 0 0 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text);
 }
 
 .footer-name {
-    font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-text);
 }
 
@@ -211,55 +285,40 @@ a {
     gap: 0.5rem;
 }
 
-.button {
-    display: inline-block;
-    padding: 0.625rem 1.25rem;
-    border: 1px solid #3f3f46;
-    border-radius: 0.5rem;
-    background: var(--color-surface);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: border-color 0.2s;
-}
-
-.button:hover {
-    border-color: var(--color-muted);
-}
-
-/* 404: one centered block, with no navbar or footer */
+/* 404: one block, left-aligned like the homepage, with no navbar or footer */
 .not-found {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    padding: 2rem 1.5rem;
-    text-align: center;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
 }
 
 .not-found h1 {
     margin: 0 0 1.5rem;
-    font-size: 5rem;
-    font-weight: 600;
-    line-height: 1;
+    font-size: clamp(5rem, 16vw, 9rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
 }
 
 .not-found-name {
-    margin: 0 0 0.75rem;
-    font-size: 0.875rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+    margin: 0 0 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 .not-found-title {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
 }
 
 .not-found-message {
     max-width: 28rem;
-    margin: 1rem 0 2.5rem;
+    margin: 0.5rem 0 2rem;
     color: var(--color-muted);
 }
