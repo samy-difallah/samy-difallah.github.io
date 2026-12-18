@@ -4,6 +4,18 @@
 (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    // Once "Show less" has closed the earlier roles, their cards close too, so "Show more"
+    // always shows them closed. A card still sliding stops where it is
+    const closeCards = toggle => {
+        toggle.querySelectorAll('details.job').forEach(card => {
+            const body = card.querySelector(':scope > summary').nextElementSibling;
+            body.getAnimations().forEach(animation => animation.cancel());
+            body.style.overflow = '';
+            card.classList.remove('is-closing');
+            card.open = false;
+        });
+    };
+
     document.querySelectorAll('details.job, details.more-jobs').forEach(details => {
         const summary = details.querySelector(':scope > summary');
         const body = summary.nextElementSibling;
@@ -14,6 +26,9 @@
             // toggle text already show the closed state
             const opening = !details.open || details.classList.contains('is-closing');
             if (reduceMotion.matches) {
+                if (!opening) {
+                    closeCards(details);
+                }
                 return;
             }
             event.preventDefault();
@@ -38,6 +53,7 @@
                 if (!opening) {
                     details.open = false;
                     details.classList.remove('is-closing');
+                    closeCards(details);
                 }
                 body.style.overflow = '';
                 animation = null;
