@@ -302,7 +302,9 @@ a {
 }
 
 .job summary {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
     margin: 0 -1rem;
     padding: 1rem;
     border-radius: 0.5rem;
@@ -317,6 +319,32 @@ a {
 
 .job summary:hover {
     background: var(--color-hover);
+}
+
+.job summary > :not(.job-chevron) {
+    grid-column: 1;
+}
+
+/* A thin chevron beside the title: it points down, and turns up once the card is open.
+   is-closing (js/experience.js) turns it back as soon as a card starts to close */
+.job-chevron {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease-in-out, stroke 0.2s;
+}
+
+.job summary:hover .job-chevron {
+    stroke: var(--color-text);
+}
+
+.job[open]:not(.is-closing) .job-chevron {
+    transform: rotate(180deg);
 }
 
 /* Company, dates and place on one line, split by middle dots like the tool lines */
@@ -378,13 +406,18 @@ a {
     text-decoration-thickness: 2px;
 }
 
-.more-jobs[open] .more-jobs-closed,
-.more-jobs:not([open]) .more-jobs-open {
+/* The text already reads "Show more" while the earlier roles slide shut */
+.more-jobs[open]:not(.is-closing) .more-jobs-closed,
+.more-jobs:not([open]) .more-jobs-open,
+.more-jobs.is-closing .more-jobs-open {
     display: none;
 }
 
-.more-jobs > .job-list {
-    margin-top: 1.25rem;
+/* Padding, not margins, inside the parts that slide, so their measured height is the one
+   shown. The side padding keeps the hover tint of the cards in view during the slide */
+.more-jobs-body {
+    margin: 0 -1rem;
+    padding: 1.25rem 1rem 0;
 }
 
 /* Navbar: stays at the top, blurring the page that scrolls under it */

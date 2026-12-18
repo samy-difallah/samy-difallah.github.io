@@ -1,11 +1,13 @@
 {#- Work history. Each role is a native disclosure that opens on click, without JavaScript:
     title, company, dates, place and one sentence show, the details open below. Only the
-    current role shows at first, the earlier ones sit behind a toggle #}
+    current role shows at first, the earlier ones sit behind a toggle. js/experience.js
+    animates the opening and closing; the part that slides is the div right after each summary #}
 {%- macro job(item) %}
         <li>
             <details class="job">
                 <summary>
                     <h3>{{ item.title }}</h3>
+                    <svg class="job-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6"/></svg>
                     <span class="job-meta">
                         <span>{{ item.company }}</span>
                         <span>{{ item.period }}</span>
@@ -13,11 +15,13 @@
                     </span>
                     <span class="job-intro">{{ item.intro }}</span>
                 </summary>
-                <ul class="job-details">
-                    {%- for detail in item.details %}
-                    <li>{{ detail }}</li>
-                    {%- endfor %}
-                </ul>
+                <div class="job-body">
+                    <ul class="job-details">
+                        {%- for detail in item.details %}
+                        <li>{{ detail }}</li>
+                        {%- endfor %}
+                    </ul>
+                </div>
             </details>
         </li>
 {%- endmacro %}
@@ -36,11 +40,14 @@
                 <span class="more-jobs-closed">{{ t.experience_more }}</span>
                 <span class="more-jobs-open">{{ t.experience_less }}</span>
             </summary>
-            <ol class="job-list" start="2">
-                {%- for item in t.jobs.slice(1) %}
-                {{- job(item) }}
-                {%- endfor %}
-            </ol>
+            <div class="more-jobs-body">
+                <ol class="job-list" start="2">
+                    {%- for item in t.jobs.slice(1) %}
+                    {{- job(item) }}
+                    {%- endfor %}
+                </ol>
+            </div>
         </details>
     </div>
 </section>
+<script src="/js/experience.js"></script>
