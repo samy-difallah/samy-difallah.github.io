@@ -47,7 +47,7 @@
         "title": "PSIRT Engineer",
         "company": "Bull",
         "period": "July 2025 – Present",
-        "location": "Échirolles",
+        "location": "Échirolles, France",
         "intro": "Redesigning Bull's monolithic product vulnerability management platform, which covers more than 70 products, into a modular one built for Cyber Resilience Act compliance.",
         "details": [
           "Built a working proof of concept that automates the whole chain, from detection to the customer security advisory.",
@@ -61,7 +61,7 @@
         "title": "Software & Cybersecurity Engineer",
         "company": "Framatome",
         "period": "October 2024 – April 2025",
-        "location": "Meylan",
+        "location": "Meylan, France",
         "intro": "Testing and securing the Python application a nuclear instrumentation and control team uses to design electrical cabinets.",
         "details": [
           "Specified unit, integration and security tests from the software requirements specification.",
@@ -73,7 +73,7 @@
         "title": "Cybersecurity Engineer Apprentice",
         "company": "EDF",
         "period": "September 2022 – August 2024",
-        "location": "Saint-Martin-le-Vinoux",
+        "location": "Saint-Martin-le-Vinoux, France",
         "intro": "Automating the Linux security audits of the industrial IT department at EDF's Hydraulic Engineering Center, which runs 3 datacenters, 4,500 servers and 90 applications that critical infrastructure depends on.",
         "details": [
           "Designed an audit tool that turns the CIS Benchmarks into automated checks aligned with EDF's security policies.",
@@ -145,7 +145,7 @@
         "title": "Ingénieur PSIRT",
         "company": "Bull",
         "period": "Juillet 2025 – Aujourd'hui",
-        "location": "Échirolles",
+        "location": "Échirolles, France",
         "intro": "Refonte de la plateforme monolithique de gestion des vulnérabilités du PSIRT de Bull, qui couvre plus de 70 produits, en une plateforme modulaire conforme au Cyber Resilience Act.",
         "details": [
           "PoC fonctionnel qui automatise toute la chaîne, de la détection jusqu'au bulletin de sécurité client.",
@@ -159,7 +159,7 @@
         "title": "Ingénieur logiciel et cybersécurité",
         "company": "Framatome",
         "period": "Octobre 2024 – Avril 2025",
-        "location": "Meylan",
+        "location": "Meylan, France",
         "intro": "Tests et sécurité de l'application Python qui sert à concevoir les armoires électriques, dans une équipe de contrôle-commande nucléaire.",
         "details": [
           "Spécification des tests unitaires, d'intégration et de sécurité à partir du SRS.",
@@ -171,7 +171,7 @@
         "title": "Alternant ingénieur cybersécurité",
         "company": "EDF",
         "period": "Septembre 2022 – Août 2024",
-        "location": "Saint-Martin-le-Vinoux",
+        "location": "Saint-Martin-le-Vinoux, France",
         "intro": "Automatisation des audits de sécurité Linux du service d'informatique industrielle du Centre d'Ingénierie Hydraulique d'EDF, qui exploite 3 datacenters, 4 500 serveurs et 90 applications dont dépendent des infrastructures critiques.",
         "details": [
           "Conception d'un outil d'audit qui transpose les CIS Benchmarks en contrôles automatisés, conformes aux politiques de sécurité d'EDF.",
