@@ -1,0 +1,24 @@
+{#- Tools built outside work: a sentence, the stack in monospace, then where to find each one #}
+<section class="section" aria-labelledby="projects">
+    <div class="section-head">
+        <h2 id="projects">{{ translations[lang].projects_title }}</h2>
+    </div>
+    <ul class="project-list">
+        {%- for project in translations[lang].projects %}
+        <li>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.text }}</p>
+            <ul class="tools">
+                {%- for tag in project.tags %}
+                <li>{{ tag }}</li>
+                {%- endfor %}
+            </ul>
+            <ul class="project-links">
+                {%- for link in project.links %}
+                <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="text-link">{{ link.label }}</a></li>
+                {%- endfor %}
+            </ul>
+        </li>
+        {%- endfor %}
+    </ul>
+</section>

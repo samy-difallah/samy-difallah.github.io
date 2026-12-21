@@ -83,6 +83,52 @@
         ]
       }
     ],
+    "projects_title": "Projects",
+    "projects": [
+      {
+        "name": "Maat",
+        "text": "Ranks CVEs by real-world exploitation and explains each verdict.",
+        "tags": [
+          "Python",
+          "CLI",
+          "EPSS",
+          "CISA KEV"
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/samy-difallah/maat-vuln"
+          },
+          {
+            "label": "PyPI",
+            "url": "https://pypi.org/project/maat-vuln/"
+          },
+          {
+            "label": "Docs",
+            "url": "https://maat-vuln.readthedocs.io/"
+          }
+        ]
+      },
+      {
+        "name": "cra-clock",
+        "text": "A case manager for Cyber Resilience Act Article 14 reporting: it tracks the deadlines, drafts the reports and keeps the evidence.",
+        "tags": [
+          "Python",
+          "CLI",
+          "CRA"
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/samy-difallah/cra-clock"
+          },
+          {
+            "label": "PyPI",
+            "url": "https://pypi.org/project/cra-clock/"
+          }
+        ]
+      }
+    ],
     "description": "PSIRT engineer in Grenoble. I handle product vulnerabilities from detection to the security advisory, and build tools to automate that work.",
     "location": "Grenoble, France",
     "rootme_url": "https://www.root-me.org/royalewithcheese?lang=en",
@@ -178,6 +224,52 @@
           "Rôles Ansible qui exécutent Lynis et des tests Bash, complétés par des plugins Python pour l'inventaire dynamique, les secrets et les clés SSH.",
           "Une CLI et un pipeline GitLab CI, avec des audits exécutés en parallèle sur les serveurs.",
           "Livraison sur plus de 100 serveurs, en remplacement des audits manuels."
+        ]
+      }
+    ],
+    "projects_title": "Projets",
+    "projects": [
+      {
+        "name": "Maat",
+        "text": "Trie les CVE selon leur exploitation réelle, en justifiant chaque verdict.",
+        "tags": [
+          "Python",
+          "CLI",
+          "EPSS",
+          "CISA KEV"
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/samy-difallah/maat-vuln"
+          },
+          {
+            "label": "PyPI",
+            "url": "https://pypi.org/project/maat-vuln/"
+          },
+          {
+            "label": "Docs",
+            "url": "https://maat-vuln.readthedocs.io/"
+          }
+        ]
+      },
+      {
+        "name": "cra-clock",
+        "text": "Un outil pour gérer les signalements de l'article 14 du Cyber Resilience Act : il suit les délais, prépare les rapports et garde les preuves.",
+        "tags": [
+          "Python",
+          "CLI",
+          "CRA"
+        ],
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/samy-difallah/cra-clock"
+          },
+          {
+            "label": "PyPI",
+            "url": "https://pypi.org/project/cra-clock/"
+          }
         ]
       }
     ],
